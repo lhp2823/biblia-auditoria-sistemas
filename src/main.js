@@ -8,13 +8,23 @@ const state = {
   selectedFramework: 'all', // 'all' | 'ITIL 4' | 'ISO/IEC 20000-1'
   searchQuery: '',
   selectedKeyword: null,
-  isLoading: true
+  isLoading: true,
+  visibleFields: {
+    reference: true,
+    objective: true,
+    evidence: true,
+    test: true,
+    risk: true
+  }
 };
 
 // Elementos del DOM
 const DOM = {
   searchInput: document.getElementById('search-input'),
   clearSearchBtn: document.getElementById('clear-search-btn'),
+  fieldsCheckboxGroup: document.getElementById('fields-checkbox-group'),
+  fieldsCountIndicator: document.getElementById('fields-count-indicator'),
+  fieldsRuleAlert: document.getElementById('fields-rule-alert'),
   frameworkFilters: document.getElementById('framework-filters'),
   keywordsCloud: document.getElementById('keywords-cloud'),
   resetKeywordsBtn: document.getElementById('reset-keywords-btn'),
@@ -69,6 +79,39 @@ function setupEventListeners() {
     DOM.searchInput.focus();
     applyFiltersAndRender();
   });
+
+  // Selector interactivo de campos visibles (Mínimo 3, Máximo 5)
+  if (DOM.fieldsCheckboxGroup) {
+    DOM.fieldsCheckboxGroup.addEventListener('click', (e) => {
+      const pill = e.target.closest('.field-check-pill');
+      if (!pill) return;
+      e.preventDefault(); // Control manual seguro
+
+      const fieldKey = pill.dataset.field;
+      const isCurrentlyActive = state.visibleFields[fieldKey];
+      const activeCount = Object.values(state.visibleFields).filter(Boolean).length;
+
+      // Si intenta desactivar pero ya quedan solo 3 campos (Requisito: Mínimo 3)
+      if (isCurrentlyActive && activeCount <= 3) {
+        DOM.fieldsRuleAlert.classList.remove('hidden');
+        setTimeout(() => {
+          DOM.fieldsRuleAlert.classList.add('hidden');
+        }, 4000);
+        return;
+      }
+
+      // Conmutar estado
+      state.visibleFields[fieldKey] = !isCurrentlyActive;
+      pill.classList.toggle('active', state.visibleFields[fieldKey]);
+      DOM.fieldsRuleAlert.classList.add('hidden');
+
+      const newCount = Object.values(state.visibleFields).filter(Boolean).length;
+      DOM.fieldsCountIndicator.textContent = `${newCount} de 5 activos`;
+
+      // Aplicar visibilidad en tiempo real sobre las tarjetas
+      applySectionVisibility();
+    });
+  }
 
   // Filtros por marco (Todos, ITIL 4, ISO/IEC 20000-1)
   DOM.frameworkFilters.addEventListener('click', (e) => {
@@ -335,6 +378,18 @@ function renderCardsList() {
   DOM.cardsContainer.appendChild(fragment);
 }
 
+// Aplicar visibilidad de secciones dinámicas en todas las tarjetas
+function applySectionVisibility() {
+  document.querySelectorAll('.audit-card').forEach(cardEl => {
+    Object.entries(state.visibleFields).forEach(([fieldKey, isVisible]) => {
+      const sectionEl = cardEl.querySelector(`[data-field-section="${fieldKey}"]`);
+      if (sectionEl) {
+        sectionEl.style.display = isVisible ? '' : 'none';
+      }
+    });
+  });
+}
+
 // Crear el elemento HTML de una ficha de auditoría
 function createAuditCardElement(card) {
   const isItil = card.framework.includes('ITIL');
@@ -342,7 +397,36 @@ function createAuditCardElement(card) {
   cardDiv.className = `audit-card ${isItil ? 'itil-card' : 'iso-card'}`;
   cardDiv.setAttribute('id', `card-${card.code}`);
 
-  // Evidencias esperadas: viñetas cortas
+  // 1. Norma / Numeral / Apartado
+  const referenceHtml = card.referenceText ? `
+    <div class="reference-box" data-field-section="reference" style="display: ${state.visibleFields.reference ? '' : 'none'};">
+      <div class="section-label" style="color: #475569; margin-bottom: 0.2rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-0.05"/>
+          <path d="M6 2v20"/>
+        </svg>
+        <span>1. Norma / Numeral / Apartado</span>
+      </div>
+      <div class="section-text" style="font-weight: 600; color: #1e293b;">${escapeHtml(card.referenceText)}</div>
+    </div>
+  ` : '';
+
+  // 2. Objetivo de control (máximo 2 líneas)
+  const objectiveHtml = card.controlObjective ? `
+    <div class="audit-section objective-box" data-field-section="objective" style="display: ${state.visibleFields.objective ? '' : 'none'};">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="6"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
+        <span>2. Objetivo de Control</span>
+      </div>
+      <div class="section-text">${escapeHtml(card.controlObjective)}</div>
+    </div>
+  ` : '';
+
+  // 3. Evidencias esperadas: viñetas cortas
   let evidenceHtml = '';
   if (card.expectedEvidence && card.expectedEvidence.length > 0) {
     const itemsHtml = card.expectedEvidence.map(item => `
@@ -353,7 +437,7 @@ function createAuditCardElement(card) {
     `).join('');
 
     evidenceHtml = `
-      <div class="audit-section evidence-box">
+      <div class="audit-section evidence-box" data-field-section="evidence" style="display: ${state.visibleFields.evidence ? '' : 'none'};">
         <div class="section-label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -371,24 +455,9 @@ function createAuditCardElement(card) {
     `;
   }
 
-  // Objetivo de control (máximo 2 líneas)
-  const objectiveHtml = card.controlObjective ? `
-    <div class="audit-section objective-box">
-      <div class="section-label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <circle cx="12" cy="12" r="6"/>
-          <circle cx="12" cy="12" r="2"/>
-        </svg>
-        <span>2. Objetivo de Control</span>
-      </div>
-      <div class="section-text">${escapeHtml(card.controlObjective)}</div>
-    </div>
-  ` : '';
-
-  // Prueba o técnica de auditoría recomendada
+  // 4. Prueba o técnica de auditoría recomendada
   const testHtml = card.auditTest ? `
-    <div class="audit-section test-box">
+    <div class="audit-section test-box" data-field-section="test" style="display: ${state.visibleFields.test ? '' : 'none'};">
       <div class="section-label">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/>
@@ -401,9 +470,9 @@ function createAuditCardElement(card) {
     </div>
   ` : '';
 
-  // Riesgo asociado (máximo 2 líneas)
+  // 5. Riesgo asociado (máximo 2 líneas)
   const riskHtml = card.associatedRisk ? `
-    <div class="audit-section risk-box">
+    <div class="audit-section risk-box" data-field-section="risk" style="display: ${state.visibleFields.risk ? '' : 'none'};">
       <div class="section-label">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
@@ -416,32 +485,10 @@ function createAuditCardElement(card) {
     </div>
   ` : '';
 
-  // Norma / Numeral / Apartado
-  const referenceHtml = card.referenceText ? `
-    <div class="reference-box">
-      <div class="section-label" style="color: #475569; margin-bottom: 0.2rem;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-0.05"/>
-          <path d="M6 2v20"/>
-        </svg>
-        <span>1. Norma / Numeral / Apartado</span>
-      </div>
-      <div class="section-text" style="font-weight: 600; color: #1e293b;">${escapeHtml(card.referenceText)}</div>
-    </div>
-  ` : '';
-
   // Palabras clave en la tarjeta
   const keywordsHtml = card.keywords.map(kw => `
     <button type="button" class="card-kw-tag" data-kw="${escapeHtml(kw)}">${escapeHtml(kw)}</button>
   `).join('');
-
-  // Comprobar presencia de los 5 campos obligatorios (mínimo 3 según rúbrica)
-  const hasRef = Boolean(card.referenceText);
-  const hasObj = Boolean(card.controlObjective);
-  const hasEvi = Boolean(card.expectedEvidence && card.expectedEvidence.length > 0);
-  const hasTest = Boolean(card.auditTest);
-  const hasRisk = Boolean(card.associatedRisk);
-  const fieldsCount = Number(hasRef) + Number(hasObj) + Number(hasEvi) + Number(hasTest) + Number(hasRisk);
 
   cardDiv.innerHTML = `
     <header class="card-header">
@@ -455,31 +502,6 @@ function createAuditCardElement(card) {
           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
         </svg>
         <span>${escapeHtml(card.category)}</span>
-      </div>
-
-      <!-- Barra de Cumplimiento de los 5 Campos Obligatorios (Rúbrica: mín. 3, máx. 5) -->
-      <div class="card-compliance-bar">
-        <div class="compliance-summary">
-          <span class="compliance-badge">✓ Estructura: ${fieldsCount}/5 campos</span>
-          <span class="compliance-requirement">Rúbrica docente: Mínimo 3 de 5</span>
-        </div>
-        <div class="compliance-checklist">
-          <span class="compliance-item ${hasRef ? 'checked' : 'unchecked'}" title="1. Norma / Numeral / Apartado">
-            <span class="check-icon">${hasRef ? '✓' : '×'}</span> 1. Norma
-          </span>
-          <span class="compliance-item ${hasObj ? 'checked' : 'unchecked'}" title="2. Objetivo de Control">
-            <span class="check-icon">${hasObj ? '✓' : '×'}</span> 2. Control
-          </span>
-          <span class="compliance-item ${hasEvi ? 'checked' : 'unchecked'}" title="3. Evidencia Esperada">
-            <span class="check-icon">${hasEvi ? '✓' : '×'}</span> 3. Evidencia
-          </span>
-          <span class="compliance-item ${hasTest ? 'checked' : 'unchecked'}" title="4. Prueba / Técnica">
-            <span class="check-icon">${hasTest ? '✓' : '×'}</span> 4. Prueba
-          </span>
-          <span class="compliance-item ${hasRisk ? 'checked' : 'unchecked'}" title="5. Riesgo Asociado">
-            <span class="check-icon">${hasRisk ? '✓' : '×'}</span> 5. Riesgo
-          </span>
-        </div>
       </div>
     </header>
 

@@ -61,6 +61,50 @@
           </button>
         </div>
 
+        <!-- Selector de Campos de Auditoría (Mínimo 3, Máximo 5) -->
+        <div class="fields-visibility-bar">
+          <div class="fields-bar-header">
+            <span class="fields-bar-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+              Campos de auditoría en ficha (Mín. 3 — Máx. 5):
+            </span>
+            <span class="fields-count-indicator" id="fields-count-indicator">5 de 5 activos</span>
+          </div>
+          <div class="fields-checkbox-group" id="fields-checkbox-group">
+            <label class="field-check-pill active" data-field="reference">
+              <input type="checkbox" value="reference" checked>
+              <span class="pill-check-icon">✓</span>
+              <span>1. Norma / Numeral</span>
+            </label>
+            <label class="field-check-pill active" data-field="objective">
+              <input type="checkbox" value="objective" checked>
+              <span class="pill-check-icon">✓</span>
+              <span>2. Objetivo de Control</span>
+            </label>
+            <label class="field-check-pill active" data-field="evidence">
+              <input type="checkbox" value="evidence" checked>
+              <span class="pill-check-icon">✓</span>
+              <span>3. Evidencias</span>
+            </label>
+            <label class="field-check-pill active" data-field="test">
+              <input type="checkbox" value="test" checked>
+              <span class="pill-check-icon">✓</span>
+              <span>4. Prueba Recomendada</span>
+            </label>
+            <label class="field-check-pill active" data-field="risk">
+              <input type="checkbox" value="risk" checked>
+              <span class="pill-check-icon">✓</span>
+              <span>5. Riesgo Asociado</span>
+            </label>
+          </div>
+          <div class="fields-rule-alert hidden" id="fields-rule-alert">
+            ⚠️ <strong>Requisito Académico:</strong> La rúbrica exige mostrar obligatoriamente al menos 3 campos en cada ficha.
+          </div>
+        </div>
+
         <!-- Filtros por Marco -->
         <div class="filter-group">
           <span class="filter-label">Marco de referencia:</span>
