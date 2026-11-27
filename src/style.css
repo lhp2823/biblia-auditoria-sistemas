@@ -135,10 +135,17 @@ body {
   margin-top: 2px;
 }
 
+.header-meta-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
 .academic-badge {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 0.4rem 0.85rem;
+  padding: 0.35rem 0.85rem;
   border-radius: var(--radius-full);
   font-size: 0.78rem;
   font-weight: 600;
@@ -151,6 +158,31 @@ body {
 
 .badge-dot {
   color: var(--color-accent);
+}
+
+.team-members-header {
+  font-size: 0.73rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: right;
+  line-height: 1.4;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.team-label {
+  font-weight: 700;
+  color: #60a5fa;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.team-names {
+  color: #e2e8f0;
+  font-weight: 500;
 }
 
 /* --------------------------------------------------------
@@ -988,6 +1020,15 @@ body {
   .header-container {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .header-meta-wrapper {
+    align-items: flex-start;
+  }
+
+  .team-members-header {
+    text-align: left;
+    justify-content: flex-start;
   }
 
   .academic-badge {

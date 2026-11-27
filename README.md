@@ -198,4 +198,12 @@ Los artefactos optimizados se generarán en la carpeta `dist/`.
 
 **Asignatura:** Auditoría de Sistemas  
 **Programa:** Ingeniería de Sistemas  
+**Grupo:** Grupo 6 (ITIL 4 e ISO/IEC 20000-1)  
+
+### Integrantes del Grupo
+1. **Leth Leyson Herrera Paredes**
+2. **César Augusto Roa Díaz**
+3. **Luis Carlos Rodriguez Duque**
+4. **Lida Vanessa Serrano Marin**
+
 **Año:** 2026
