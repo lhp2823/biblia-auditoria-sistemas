@@ -45,11 +45,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de incidentes',
-      'Práctica de gestión de servicios: Gestión de incidentes (Parte 4, Subsección 4.2, pág. 13)',
-      'Minimizar el impacto negativo de los incidentes en el negocio restaurando la operación normal del servicio en el menor tiempo posible.',
-      ARRAY['Procedimiento documentado de registro, clasificación y priorización de incidentes.', 'Registros de tickets en la herramienta de soporte con asignación de impacto y urgencia.', 'Evidencia de asignación y escalamiento técnico o jerárquico según reglas definidas.', 'Reportes de tiempos de respuesta y resolución frente a expectativas acordadas.']::text[],
-      'Muestrear registros de incidentes cerrados y verificar que la clasificación y priorización se aplicaron conforme a los criterios de impacto y urgencia establecidos, comprobando los tiempos reales de resolución.',
-      'Demoras prolongadas en la restauración operativa de los servicios, derivando en interrupción de operaciones críticas y pérdida de valor para el cliente.',
+      'ITIL 4 — Práctica de Gestión de Incidentes (Sección 4.2)',
+      'Minimizar el impacto negativo en el negocio restaurando la operación normal del servicio en el menor tiempo posible.',
+      ARRAY['Procedimiento documentado de registro, clasificación y priorización de incidentes.', 'Registros de tickets en mesa de ayuda con asignación de impacto y urgencia.', 'Evidencias de escalamiento funcional o jerárquico según reglas predefinidas.', 'Métricas y reportes de cumplimiento de tiempos de respuesta y resolución (SLA).']::text[],
+      'Inspección documental y muestreo: Revisar tickets cerrados y comprobar que la priorización y los tiempos de atención cumplieron los criterios de SLA establecidos.',
+      'Interrupción prolongada de operaciones críticas y degradación de la calidad del servicio por demoras en la atención.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -58,11 +58,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de incidentes',
-      reference_text = 'Práctica de gestión de servicios: Gestión de incidentes (Parte 4, Subsección 4.2, pág. 13)',
-      control_objective = 'Minimizar el impacto negativo de los incidentes en el negocio restaurando la operación normal del servicio en el menor tiempo posible.',
-      expected_evidence = ARRAY['Procedimiento documentado de registro, clasificación y priorización de incidentes.', 'Registros de tickets en la herramienta de soporte con asignación de impacto y urgencia.', 'Evidencia de asignación y escalamiento técnico o jerárquico según reglas definidas.', 'Reportes de tiempos de respuesta y resolución frente a expectativas acordadas.']::text[],
-      audit_test = 'Muestrear registros de incidentes cerrados y verificar que la clasificación y priorización se aplicaron conforme a los criterios de impacto y urgencia establecidos, comprobando los tiempos reales de resolución.',
-      associated_risk = 'Demoras prolongadas en la restauración operativa de los servicios, derivando en interrupción de operaciones críticas y pérdida de valor para el cliente.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Incidentes (Sección 4.2)',
+      control_objective = 'Minimizar el impacto negativo en el negocio restaurando la operación normal del servicio en el menor tiempo posible.',
+      expected_evidence = ARRAY['Procedimiento documentado de registro, clasificación y priorización de incidentes.', 'Registros de tickets en mesa de ayuda con asignación de impacto y urgencia.', 'Evidencias de escalamiento funcional o jerárquico según reglas predefinidas.', 'Métricas y reportes de cumplimiento de tiempos de respuesta y resolución (SLA).']::text[],
+      audit_test = 'Inspección documental y muestreo: Revisar tickets cerrados y comprobar que la priorización y los tiempos de atención cumplieron los criterios de SLA establecidos.',
+      associated_risk = 'Interrupción prolongada de operaciones críticas y degradación de la calidad del servicio por demoras en la atención.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -166,11 +166,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de incidentes',
-      'Práctica de gestión de servicios: Gestión de incidentes - Incidentes mayores (Parte 4, Subsección 4.2, pág. 13)',
-      'Garantizar una respuesta técnica y comunicacional coordinada, inmediata y prioritaria frente a eventos de interrupción con impacto severo en la organización.',
-      ARRAY['Procedimiento o plan específico formalizado para el manejo de incidentes mayores.', 'Registro de convocatoria, conformación y roles del equipo dedicado para la contingencia.', 'Bitácora de seguimiento, comunicaciones periódicas a interesados y escalamiento en crisis.', 'Informe de revisión post-incidente (post-mortem) y lecciones aprendidas.']::text[],
-      'Seleccionar los incidentes clasificados como mayores durante el periodo auditado e inspeccionar la ejecución del plan específico, validando la activación formal del equipo dedicado y la documentación de las acciones ejecutadas.',
-      'Descoordinación operativa y falta de liderazgo durante contingencias críticas, prolongando la indisponibilidad de servicios esenciales y dañando la reputación de la organización.',
+      'ITIL 4 — Práctica de Gestión de Incidentes: Incidentes Mayores (Sección 4.2)',
+      'Garantizar una respuesta técnica y comunicacional coordinada, prioritaria e inmediata ante interrupciones de impacto severo.',
+      ARRAY['Procedimiento o plan formalizado para la atención de incidentes mayores.', 'Actas de conformación del comité o equipo técnico de crisis.', 'Bitácoras de comunicación continua enviadas a los interesados durante la contingencia.', 'Informes de autopsia técnica (post-mortem) y registro de lecciones aprendidas.']::text[],
+      'Inspección documental y prueba de recorrido: Seleccionar incidentes mayores del periodo y verificar la activación del plan de crisis y la elaboración del informe post-mortem.',
+      'Falta de liderazgo y caos comunicacional en crisis, extendiendo la indisponibilidad y ocasionando daños reputacionales graves.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -179,11 +179,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de incidentes',
-      reference_text = 'Práctica de gestión de servicios: Gestión de incidentes - Incidentes mayores (Parte 4, Subsección 4.2, pág. 13)',
-      control_objective = 'Garantizar una respuesta técnica y comunicacional coordinada, inmediata y prioritaria frente a eventos de interrupción con impacto severo en la organización.',
-      expected_evidence = ARRAY['Procedimiento o plan específico formalizado para el manejo de incidentes mayores.', 'Registro de convocatoria, conformación y roles del equipo dedicado para la contingencia.', 'Bitácora de seguimiento, comunicaciones periódicas a interesados y escalamiento en crisis.', 'Informe de revisión post-incidente (post-mortem) y lecciones aprendidas.']::text[],
-      audit_test = 'Seleccionar los incidentes clasificados como mayores durante el periodo auditado e inspeccionar la ejecución del plan específico, validando la activación formal del equipo dedicado y la documentación de las acciones ejecutadas.',
-      associated_risk = 'Descoordinación operativa y falta de liderazgo durante contingencias críticas, prolongando la indisponibilidad de servicios esenciales y dañando la reputación de la organización.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Incidentes: Incidentes Mayores (Sección 4.2)',
+      control_objective = 'Garantizar una respuesta técnica y comunicacional coordinada, prioritaria e inmediata ante interrupciones de impacto severo.',
+      expected_evidence = ARRAY['Procedimiento o plan formalizado para la atención de incidentes mayores.', 'Actas de conformación del comité o equipo técnico de crisis.', 'Bitácoras de comunicación continua enviadas a los interesados durante la contingencia.', 'Informes de autopsia técnica (post-mortem) y registro de lecciones aprendidas.']::text[],
+      audit_test = 'Inspección documental y prueba de recorrido: Seleccionar incidentes mayores del periodo y verificar la activación del plan de crisis y la elaboración del informe post-mortem.',
+      associated_risk = 'Falta de liderazgo y caos comunicacional en crisis, extendiendo la indisponibilidad y ocasionando daños reputacionales graves.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -287,11 +287,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de problemas',
-      'Práctica de gestión de servicios: Gestión de problemas - Fases de identificación y control (Parte 4, Subsección 4.2, pág. 13)',
-      'Reducir la probabilidad y el impacto de futuros incidentes identificando y gestionando las causas reales o potenciales que los originan.',
-      ARRAY['Procedimiento documentado para las fases de identificación y control de problemas.', 'Registros de problemas con evidencia del análisis técnico de causa raíz ejecutado.', 'Trazabilidad entre incidentes recurrentes analizados y los expedientes de problemas abiertos.', 'Pendiente de verificar: metodologías y plantillas estandarizadas de causa raíz en la fuente.']::text[],
-      'Analizar la tendencia de tickets de incidentes repetitivos y cotejar si el proveedor abrió expedientes de problemas para identificar la causa raíz, revisando la calidad y sustento del análisis técnico documentado.',
-      'Recurrencia sistemática de fallas operativas no resueltas de fondo, incrementando costos de soporte y degradando la utilidad y garantía de los servicios.',
+      'ITIL 4 — Práctica de Gestión de Problemas (Sección 4.2)',
+      'Reducir la probabilidad y el impacto de incidentes identificando las causas reales o potenciales de las fallas.',
+      ARRAY['Procedimiento documentado de identificación y control de problemas.', 'Expedientes de problemas con registros de análisis de causa raíz (RCA).', 'Reportes de tendencias de incidentes recurrentes vinculados a problemas abiertos.']::text[],
+      'Indagación y cotejo de registros: Analizar tendencias de tickets de incidentes repetitivos y verificar la apertura de expedientes de problemas y la validez técnica del análisis de causa raíz.',
+      'Recurrencia crónica de fallas operativas no resueltas de raíz, incrementando costos de soporte y degradando el servicio.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -300,11 +300,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de problemas',
-      reference_text = 'Práctica de gestión de servicios: Gestión de problemas - Fases de identificación y control (Parte 4, Subsección 4.2, pág. 13)',
-      control_objective = 'Reducir la probabilidad y el impacto de futuros incidentes identificando y gestionando las causas reales o potenciales que los originan.',
-      expected_evidence = ARRAY['Procedimiento documentado para las fases de identificación y control de problemas.', 'Registros de problemas con evidencia del análisis técnico de causa raíz ejecutado.', 'Trazabilidad entre incidentes recurrentes analizados y los expedientes de problemas abiertos.', 'Pendiente de verificar: metodologías y plantillas estandarizadas de causa raíz en la fuente.']::text[],
-      audit_test = 'Analizar la tendencia de tickets de incidentes repetitivos y cotejar si el proveedor abrió expedientes de problemas para identificar la causa raíz, revisando la calidad y sustento del análisis técnico documentado.',
-      associated_risk = 'Recurrencia sistemática de fallas operativas no resueltas de fondo, incrementando costos de soporte y degradando la utilidad y garantía de los servicios.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Problemas (Sección 4.2)',
+      control_objective = 'Reducir la probabilidad y el impacto de incidentes identificando las causas reales o potenciales de las fallas.',
+      expected_evidence = ARRAY['Procedimiento documentado de identificación y control de problemas.', 'Expedientes de problemas con registros de análisis de causa raíz (RCA).', 'Reportes de tendencias de incidentes recurrentes vinculados a problemas abiertos.']::text[],
+      audit_test = 'Indagación y cotejo de registros: Analizar tendencias de tickets de incidentes repetitivos y verificar la apertura de expedientes de problemas y la validez técnica del análisis de causa raíz.',
+      associated_risk = 'Recurrencia crónica de fallas operativas no resueltas de raíz, incrementando costos de soporte y degradando el servicio.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -408,11 +408,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de problemas',
-      'Práctica de gestión de servicios: Gestión de problemas - Control de errores (Parte 4, Subsección 4.2; Parte 8, págs. 13, 29)',
-      'Documentar y poner a disposición soluciones alternativas eficaces para problemas cuya causa ha sido identificada pero cuya solución definitiva aún no ha sido implementada.',
-      ARRAY['Repositorio o base de datos de errores conocidos (Known Errors) actualizado.', 'Fichas de soluciones alternativas (workarounds) documentadas y accesibles al personal técnico.', 'Evidencia de aplicación de soluciones temporales en la atención de incidentes derivados.', 'Pendiente de verificar: criterios de revisión periódica y cierre de errores conocidos en la fuente.']::text[],
-      'Inspeccionar el repositorio de errores conocidos y muestrear expedientes para verificar que las soluciones temporales estén vigentes, aprobadas y hayan sido consultadas y aplicadas por el service desk.',
-      'Pérdida de tiempo y duplicación de esfuerzos técnicos al reinvestigar problemas ya conocidos, dilatando la atención y restauración de fallas.',
+      'ITIL 4 — Práctica de Gestión de Problemas: Control de Errores (Sección 4.2)',
+      'Mantener documentadas y disponibles soluciones temporales eficaces para problemas diagnosticados cuya solución definitiva está pendiente.',
+      ARRAY['Repositorio centralizado de Errores Conocidos (Known Error Database - KEDB).', 'Fichas técnicas de soluciones alternativas (workarounds) publicadas para soporte.', 'Registros de tickets resueltos aplicando las soluciones alternativas documentadas.']::text[],
+      'Inspección de base de conocimiento: Muestrear registros de errores conocidos y comprobar que los workarounds estén vigentes, aprobados y sean aplicados por la mesa de ayuda.',
+      'Duplicación de esfuerzos técnicos e incremento en los tiempos de respuesta por no reutilizar soluciones temporales ya identificadas.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -421,11 +421,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de problemas',
-      reference_text = 'Práctica de gestión de servicios: Gestión de problemas - Control de errores (Parte 4, Subsección 4.2; Parte 8, págs. 13, 29)',
-      control_objective = 'Documentar y poner a disposición soluciones alternativas eficaces para problemas cuya causa ha sido identificada pero cuya solución definitiva aún no ha sido implementada.',
-      expected_evidence = ARRAY['Repositorio o base de datos de errores conocidos (Known Errors) actualizado.', 'Fichas de soluciones alternativas (workarounds) documentadas y accesibles al personal técnico.', 'Evidencia de aplicación de soluciones temporales en la atención de incidentes derivados.', 'Pendiente de verificar: criterios de revisión periódica y cierre de errores conocidos en la fuente.']::text[],
-      audit_test = 'Inspeccionar el repositorio de errores conocidos y muestrear expedientes para verificar que las soluciones temporales estén vigentes, aprobadas y hayan sido consultadas y aplicadas por el service desk.',
-      associated_risk = 'Pérdida de tiempo y duplicación de esfuerzos técnicos al reinvestigar problemas ya conocidos, dilatando la atención y restauración de fallas.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Problemas: Control de Errores (Sección 4.2)',
+      control_objective = 'Mantener documentadas y disponibles soluciones temporales eficaces para problemas diagnosticados cuya solución definitiva está pendiente.',
+      expected_evidence = ARRAY['Repositorio centralizado de Errores Conocidos (Known Error Database - KEDB).', 'Fichas técnicas de soluciones alternativas (workarounds) publicadas para soporte.', 'Registros de tickets resueltos aplicando las soluciones alternativas documentadas.']::text[],
+      audit_test = 'Inspección de base de conocimiento: Muestrear registros de errores conocidos y comprobar que los workarounds estén vigentes, aprobados y sean aplicados por la mesa de ayuda.',
+      associated_risk = 'Duplicación de esfuerzos técnicos e incremento en los tiempos de respuesta por no reutilizar soluciones temporales ya identificadas.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -529,11 +529,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Habilitación del cambio',
-      'Práctica de gestión de servicios: Habilitación del cambio (Parte 4, Subsección 4.2; Parte 9, págs. 14, 32)',
-      'Maximizar los cambios exitosos mediante una evaluación rigurosa de riesgos y la aplicación del tratamiento adecuado según el tipo de cambio.',
-      ARRAY['Criterios documentados para la clasificación de cambios: estándar, normal y de emergencia.', 'Catálogo de cambios estándar preautorizados de bajo riesgo y procedimientos asociados.', 'Solicitudes de cambios normales con su respectiva matriz de evaluación de riesgos.', 'Registros de justificación y gestión acelerada de cambios de emergencia aplicados.']::text[],
-      'Muestrear cambios ejecutados bajo las modalidades estándar y de emergencia para constatar que cumplieron estrictamente con los criterios definidos y que no se utilizaron para evadir la evaluación de riesgos de cambios normales.',
-      'Despliegue de modificaciones riesgosas sin análisis previo o abuso de la vía de emergencia, provocando interrupciones imprevistas en los entornos de producción.',
+      'ITIL 4 — Práctica de Habilitación del Cambio (Sección 4.2)',
+      'Maximizar los cambios exitosos clasificándolos y evaluando sus riesgos antes de su implementación en producción.',
+      ARRAY['Procedimiento con criterios de clasificación de cambios: estándar, normal y de emergencia.', 'Catálogo formal de cambios estándar preautorizados y de bajo riesgo.', 'Solicitudes de cambio normal (RFC) con matriz de evaluación de riesgos.', 'Registros de justificación y autorización expedita de cambios de emergencia.']::text[],
+      'Muestreo y verificación: Examinar cambios ejecutados como estándar y de emergencia para constatar que cumplieron los criterios y no eludieron la evaluación de riesgos.',
+      'Paso a producción de modificaciones no controladas o abuso de la vía de emergencia, provocando caídas no programadas de servicios.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -542,11 +542,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Habilitación del cambio',
-      reference_text = 'Práctica de gestión de servicios: Habilitación del cambio (Parte 4, Subsección 4.2; Parte 9, págs. 14, 32)',
-      control_objective = 'Maximizar los cambios exitosos mediante una evaluación rigurosa de riesgos y la aplicación del tratamiento adecuado según el tipo de cambio.',
-      expected_evidence = ARRAY['Criterios documentados para la clasificación de cambios: estándar, normal y de emergencia.', 'Catálogo de cambios estándar preautorizados de bajo riesgo y procedimientos asociados.', 'Solicitudes de cambios normales con su respectiva matriz de evaluación de riesgos.', 'Registros de justificación y gestión acelerada de cambios de emergencia aplicados.']::text[],
-      audit_test = 'Muestrear cambios ejecutados bajo las modalidades estándar y de emergencia para constatar que cumplieron estrictamente con los criterios definidos y que no se utilizaron para evadir la evaluación de riesgos de cambios normales.',
-      associated_risk = 'Despliegue de modificaciones riesgosas sin análisis previo o abuso de la vía de emergencia, provocando interrupciones imprevistas en los entornos de producción.',
+      reference_text = 'ITIL 4 — Práctica de Habilitación del Cambio (Sección 4.2)',
+      control_objective = 'Maximizar los cambios exitosos clasificándolos y evaluando sus riesgos antes de su implementación en producción.',
+      expected_evidence = ARRAY['Procedimiento con criterios de clasificación de cambios: estándar, normal y de emergencia.', 'Catálogo formal de cambios estándar preautorizados y de bajo riesgo.', 'Solicitudes de cambio normal (RFC) con matriz de evaluación de riesgos.', 'Registros de justificación y autorización expedita de cambios de emergencia.']::text[],
+      audit_test = 'Muestreo y verificación: Examinar cambios ejecutados como estándar y de emergencia para constatar que cumplieron los criterios y no eludieron la evaluación de riesgos.',
+      associated_risk = 'Paso a producción de modificaciones no controladas o abuso de la vía de emergencia, provocando caídas no programadas de servicios.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -650,11 +650,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Habilitación del cambio',
-      'Práctica de gestión de servicios: Habilitación del cambio (Parte 4, Subsección 4.2, pág. 14)',
-      'Asignar la autoridad de cambio pertinente y mantener un calendario coordinado para prevenir conflictos operativos y asegurar autorizaciones legítimas.',
-      ARRAY['Definición formal de autoridades de cambio (personas, comités o mecanismos delegados).', 'Calendario de cambios programados publicado y comunicado a las áreas operativas.', 'Registros de aprobación explícita emitida por la autoridad facultada previo al paso a producción.', 'Pendiente de verificar: procedimientos de gestión de conflictos y colisión en calendario en la fuente.']::text[],
-      'Cotejar una muestra de cambios desplegados contra el calendario de cambios y las autorizaciones registradas, verificando que la aprobación haya sido otorgada por la autoridad de cambio designada antes de su implementación.',
-      'Conflictos entre despliegues simultáneos y falta de responsabilidad sobre modificaciones que degraden los servicios por autorizaciones indebidas.',
+      'ITIL 4 — Práctica de Habilitación del Cambio: Gobernanza (Sección 4.2)',
+      'Asegurar que cada cambio sea aprobado por la autoridad designada y coordinado en un calendario oficial para evitar conflictos.',
+      ARRAY['Matriz de delegación de autoridad de cambio (roles, líderes técnicos o comité CAB).', 'Calendario de cambios programados publicado y comunicado.', 'Registros de aprobación explícita firmados o validados antes del despliegue.']::text[],
+      'Inspección de registros de auditoría: Cruzar una muestra de cambios desplegados contra el calendario y verificar que cuenten con aprobación previa de la autoridad facultada.',
+      'Conflictos operativos entre despliegues concurrentes y degradación de servicios por cambios autorizados indebidamente.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -663,11 +663,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Habilitación del cambio',
-      reference_text = 'Práctica de gestión de servicios: Habilitación del cambio (Parte 4, Subsección 4.2, pág. 14)',
-      control_objective = 'Asignar la autoridad de cambio pertinente y mantener un calendario coordinado para prevenir conflictos operativos y asegurar autorizaciones legítimas.',
-      expected_evidence = ARRAY['Definición formal de autoridades de cambio (personas, comités o mecanismos delegados).', 'Calendario de cambios programados publicado y comunicado a las áreas operativas.', 'Registros de aprobación explícita emitida por la autoridad facultada previo al paso a producción.', 'Pendiente de verificar: procedimientos de gestión de conflictos y colisión en calendario en la fuente.']::text[],
-      audit_test = 'Cotejar una muestra de cambios desplegados contra el calendario de cambios y las autorizaciones registradas, verificando que la aprobación haya sido otorgada por la autoridad de cambio designada antes de su implementación.',
-      associated_risk = 'Conflictos entre despliegues simultáneos y falta de responsabilidad sobre modificaciones que degraden los servicios por autorizaciones indebidas.',
+      reference_text = 'ITIL 4 — Práctica de Habilitación del Cambio: Gobernanza (Sección 4.2)',
+      control_objective = 'Asegurar que cada cambio sea aprobado por la autoridad designada y coordinado en un calendario oficial para evitar conflictos.',
+      expected_evidence = ARRAY['Matriz de delegación de autoridad de cambio (roles, líderes técnicos o comité CAB).', 'Calendario de cambios programados publicado y comunicado.', 'Registros de aprobación explícita firmados o validados antes del despliegue.']::text[],
+      audit_test = 'Inspección de registros de auditoría: Cruzar una muestra de cambios desplegados contra el calendario y verificar que cuenten con aprobación previa de la autoridad facultada.',
+      associated_risk = 'Conflictos operativos entre despliegues concurrentes y degradación de servicios por cambios autorizados indebidamente.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -771,11 +771,11 @@ BEGIN
       v_iso_id,
       v_source_id,
       'Gestión de incidentes',
-      'Cláusula 8: Operación del SGS, Subcláusula 8.6.1: Gestión de incidentes (Parte 5, Subsección 5.2, 5.3; Parte 7, págs. 20, 21, 28)',
-      'Establecer, implementar y mantener de manera obligatoria procesos para registrar, clasificar, priorizar y resolver incidentes bajo los requisitos del SGS.',
-      ARRAY['Procedimiento documentado y aprobado del proceso de gestión de incidentes (8.6.1).', 'Registros de evidencia de conformidad que demuestren el tratamiento de los incidentes (7.5, 8.6.1).', 'Criterios y registros de priorización alineados con el impacto en los servicios acordados.', 'Pendiente de verificar: texto oficial normativo completo de la subcláusula 8.6.1.']::text[],
-      'Examinar los registros conservados como evidencia de conformidad y realizar una prueba de recorrido sobre una muestra de incidentes para verificar el cumplimiento secuencial de las etapas exigidas por el SGS.',
-      'No conformidad en auditorías de certificación por ausencia o incompletitud de información documentada exigida por la norma, poniendo en riesgo el certificado.',
+      'ISO/IEC 20000-1:2018 — Cláusula 8.6.1 (Gestión de incidentes)',
+      'Registrar, clasificar, priorizar y resolver de manera controlada todos los incidentes según los requisitos normativos del SGS.',
+      ARRAY['Procedimiento documentado aprobado para el tratamiento de incidentes (8.6.1).', 'Registros de incidentes conservados como evidencia de conformidad (7.5, 8.6.1).', 'Criterios de priorización documentados en función del impacto en el servicio.']::text[],
+      'Inspección documental y re-ejecución: Evaluar la información documentada del proceso de incidentes y comprobar que el flujo operativo cumpla cada etapa exigida por el SGS.',
+      'No conformidad en auditorías de certificación externa por carencia de información documentada auditable del SGS.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -784,11 +784,11 @@ BEGIN
       framework_id = v_iso_id,
       source_id = v_source_id,
       category = 'Gestión de incidentes',
-      reference_text = 'Cláusula 8: Operación del SGS, Subcláusula 8.6.1: Gestión de incidentes (Parte 5, Subsección 5.2, 5.3; Parte 7, págs. 20, 21, 28)',
-      control_objective = 'Establecer, implementar y mantener de manera obligatoria procesos para registrar, clasificar, priorizar y resolver incidentes bajo los requisitos del SGS.',
-      expected_evidence = ARRAY['Procedimiento documentado y aprobado del proceso de gestión de incidentes (8.6.1).', 'Registros de evidencia de conformidad que demuestren el tratamiento de los incidentes (7.5, 8.6.1).', 'Criterios y registros de priorización alineados con el impacto en los servicios acordados.', 'Pendiente de verificar: texto oficial normativo completo de la subcláusula 8.6.1.']::text[],
-      audit_test = 'Examinar los registros conservados como evidencia de conformidad y realizar una prueba de recorrido sobre una muestra de incidentes para verificar el cumplimiento secuencial de las etapas exigidas por el SGS.',
-      associated_risk = 'No conformidad en auditorías de certificación por ausencia o incompletitud de información documentada exigida por la norma, poniendo en riesgo el certificado.',
+      reference_text = 'ISO/IEC 20000-1:2018 — Cláusula 8.6.1 (Gestión de incidentes)',
+      control_objective = 'Registrar, clasificar, priorizar y resolver de manera controlada todos los incidentes según los requisitos normativos del SGS.',
+      expected_evidence = ARRAY['Procedimiento documentado aprobado para el tratamiento de incidentes (8.6.1).', 'Registros de incidentes conservados como evidencia de conformidad (7.5, 8.6.1).', 'Criterios de priorización documentados en función del impacto en el servicio.']::text[],
+      audit_test = 'Inspección documental y re-ejecución: Evaluar la información documentada del proceso de incidentes y comprobar que el flujo operativo cumpla cada etapa exigida por el SGS.',
+      associated_risk = 'No conformidad en auditorías de certificación externa por carencia de información documentada auditable del SGS.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -875,11 +875,11 @@ BEGIN
       v_iso_id,
       v_source_id,
       'Gestión de incidentes',
-      'Subcláusula 8.6.1 articulada con Subcláusulas 9.1, 9.4 y 10.1 (Parte 5, Subsección 5.2, pág. 20)',
-      'Evaluar el impacto de los incidentes en el desempeño del servicio y alimentar los mecanismos de acción correctiva y mejora continua del SGS.',
-      ARRAY['Informes periódicos de desempeño de servicios que incluyan métricas de incidentes (9.4).', 'Registros de no conformidades abiertas a partir de fallas o incumplimientos reiterados (10.1).', 'Evidencia de análisis de efectividad de las acciones correctivas implementadas tras incidentes graves.', 'Pendiente de verificar: requisitos específicos de comunicación externa en 8.6.1 y 9.4.']::text[],
-      'Cotejar los informes del servicio (9.4) contra los incidentes registrados y verificar si los desvíos significativos originaron no conformidades y acciones correctivas según la cláusula 10.1.',
-      'Operación desconectada del ciclo de mejora continua (PDCA), generando hallazgos de auditoría por falta de evaluación del desempeño del SGS.',
+      'ISO/IEC 20000-1:2018 — Cláusulas 8.6.1, 9.4 y 10.1 (Desempeño y mejora)',
+      'Monitorear métricas de incidentes para evaluar el desempeño de los servicios y alimentar las acciones correctivas del SGS.',
+      ARRAY['Informes periódicos de desempeño de servicios con estadísticas de incidentes (9.4).', 'Planes de acción correctiva derivados de incidentes graves o reiterados (10.1).', 'Registros de evaluación de eficacia de las acciones correctivas cerradas.']::text[],
+      'Inspección y cotejo: Cruzar los informes de servicio (9.4) con las fallas registradas y validar la apertura y seguimiento de acciones correctivas conforme a la cláusula 10.1.',
+      'Desconexión del ciclo de mejora continua (PDCA), generando hallazgos de auditoría por falta de evaluación del desempeño del SGS.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -888,11 +888,11 @@ BEGIN
       framework_id = v_iso_id,
       source_id = v_source_id,
       category = 'Gestión de incidentes',
-      reference_text = 'Subcláusula 8.6.1 articulada con Subcláusulas 9.1, 9.4 y 10.1 (Parte 5, Subsección 5.2, pág. 20)',
-      control_objective = 'Evaluar el impacto de los incidentes en el desempeño del servicio y alimentar los mecanismos de acción correctiva y mejora continua del SGS.',
-      expected_evidence = ARRAY['Informes periódicos de desempeño de servicios que incluyan métricas de incidentes (9.4).', 'Registros de no conformidades abiertas a partir de fallas o incumplimientos reiterados (10.1).', 'Evidencia de análisis de efectividad de las acciones correctivas implementadas tras incidentes graves.', 'Pendiente de verificar: requisitos específicos de comunicación externa en 8.6.1 y 9.4.']::text[],
-      audit_test = 'Cotejar los informes del servicio (9.4) contra los incidentes registrados y verificar si los desvíos significativos originaron no conformidades y acciones correctivas según la cláusula 10.1.',
-      associated_risk = 'Operación desconectada del ciclo de mejora continua (PDCA), generando hallazgos de auditoría por falta de evaluación del desempeño del SGS.',
+      reference_text = 'ISO/IEC 20000-1:2018 — Cláusulas 8.6.1, 9.4 y 10.1 (Desempeño y mejora)',
+      control_objective = 'Monitorear métricas de incidentes para evaluar el desempeño de los servicios y alimentar las acciones correctivas del SGS.',
+      expected_evidence = ARRAY['Informes periódicos de desempeño de servicios con estadísticas de incidentes (9.4).', 'Planes de acción correctiva derivados de incidentes graves o reiterados (10.1).', 'Registros de evaluación de eficacia de las acciones correctivas cerradas.']::text[],
+      audit_test = 'Inspección y cotejo: Cruzar los informes de servicio (9.4) con las fallas registradas y validar la apertura y seguimiento de acciones correctivas conforme a la cláusula 10.1.',
+      associated_risk = 'Desconexión del ciclo de mejora continua (PDCA), generando hallazgos de auditoría por falta de evaluación del desempeño del SGS.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -979,11 +979,11 @@ BEGIN
       v_iso_id,
       v_source_id,
       'Gestión de problemas',
-      'Cláusula 8: Operación del SGS, Subcláusula 8.6.3: Gestión de problemas (Parte 5, Subsección 5.3; Parte 7, págs. 21, 28)',
-      'Cumplir con la obligación prescriptiva de identificar causas de incidentes, aplicar soluciones temporales y reducir la probabilidad o recurrencia de fallas.',
-      ARRAY['Procedimiento o información documentada del proceso de gestión de problemas (8.6.3).', 'Registros conservados de análisis de causa raíz y soluciones de problemas (8.6.3, 7.5).', 'Registro formal de errores conocidos y soluciones temporales puestas a disposición operativa.', 'Pendiente de verificar: requisitos normativos de comunicación a partes interesadas según 8.6.3.']::text[],
-      'Muestrear expedientes de problemas cerrados en el SGS y verificar la existencia de evidencia documentada que sustente el análisis de causa, la solución temporal y las acciones preventivas.',
-      'No conformidad de auditoría externa por carencia de evidencia verificable sobre el tratamiento proactivo y reactivo de causas que originan incidentes.',
+      'ISO/IEC 20000-1:2018 — Cláusula 8.6.3 (Gestión de problemas)',
+      'Identificar las causas de los incidentes y definir soluciones temporales y definitivas para prevenir su recurrencia en el SGS.',
+      ARRAY['Procedimiento documentado del proceso de gestión de problemas (8.6.3).', 'Registros de análisis de causa raíz y acciones preventivas implementadas.', 'Registro de soluciones temporales puestas a disposición de los usuarios.']::text[],
+      'Inspección de expedientes: Muestrear problemas concluidos y verificar la existencia de evidencia documentada sobre el análisis de causa y la efectividad de las soluciones.',
+      'No conformidad de certificación por falta de tratamiento metódico y auditable sobre las causas originarias de las fallas.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -992,11 +992,11 @@ BEGIN
       framework_id = v_iso_id,
       source_id = v_source_id,
       category = 'Gestión de problemas',
-      reference_text = 'Cláusula 8: Operación del SGS, Subcláusula 8.6.3: Gestión de problemas (Parte 5, Subsección 5.3; Parte 7, págs. 21, 28)',
-      control_objective = 'Cumplir con la obligación prescriptiva de identificar causas de incidentes, aplicar soluciones temporales y reducir la probabilidad o recurrencia de fallas.',
-      expected_evidence = ARRAY['Procedimiento o información documentada del proceso de gestión de problemas (8.6.3).', 'Registros conservados de análisis de causa raíz y soluciones de problemas (8.6.3, 7.5).', 'Registro formal de errores conocidos y soluciones temporales puestas a disposición operativa.', 'Pendiente de verificar: requisitos normativos de comunicación a partes interesadas según 8.6.3.']::text[],
-      audit_test = 'Muestrear expedientes de problemas cerrados en el SGS y verificar la existencia de evidencia documentada que sustente el análisis de causa, la solución temporal y las acciones preventivas.',
-      associated_risk = 'No conformidad de auditoría externa por carencia de evidencia verificable sobre el tratamiento proactivo y reactivo de causas que originan incidentes.',
+      reference_text = 'ISO/IEC 20000-1:2018 — Cláusula 8.6.3 (Gestión de problemas)',
+      control_objective = 'Identificar las causas de los incidentes y definir soluciones temporales y definitivas para prevenir su recurrencia en el SGS.',
+      expected_evidence = ARRAY['Procedimiento documentado del proceso de gestión de problemas (8.6.3).', 'Registros de análisis de causa raíz y acciones preventivas implementadas.', 'Registro de soluciones temporales puestas a disposición de los usuarios.']::text[],
+      audit_test = 'Inspección de expedientes: Muestrear problemas concluidos y verificar la existencia de evidencia documentada sobre el análisis de causa y la efectividad de las soluciones.',
+      associated_risk = 'No conformidad de certificación por falta de tratamiento metódico y auditable sobre las causas originarias de las fallas.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1083,11 +1083,11 @@ BEGIN
       v_iso_id,
       v_source_id,
       'Habilitación del cambio',
-      'Cláusula 8: Operación del SGS, Subcláusula 8.5.1: Gestión del cambio (Parte 5, Subsección 5.3; Parte 7, págs. 21, 28)',
-      'Garantizar que todos los cambios en los servicios y componentes del SGS sean evaluados, autorizados formalmente, implementados y revisados de forma controlada.',
-      ARRAY['Política y procedimiento documentado del proceso de gestión del cambio (8.5.1).', 'Registros de evaluación de riesgos, impacto y dependencias para solicitudes de cambio (8.5.1).', 'Evidencia documentada de aprobación previa por la autoridad designada antes del despliegue (8.5.1).', 'Registros de revisión post-implementación para verificar el logro de los resultados previstos.']::text[],
-      'Tomar una muestra representativa de cambios implementados en entornos operativos y verificar de extremo a extremo la existencia de registros de solicitud, evaluación de impacto, autorización previa y revisión posterior.',
-      'No conformidad mayor por cambios ejecutados al margen del SGS y riesgos operacionales graves por fallas no previstas en servicios en producción.',
+      'ISO/IEC 20000-1:2018 — Cláusula 8.5.1 (Gestión del cambio)',
+      'Evaluar el impacto, autorizar previamente y revisar de manera controlada todo cambio en los servicios y componentes del SGS.',
+      ARRAY['Política y procedimiento documentado de gestión del cambio (8.5.1).', 'Registros de evaluación de riesgos, impacto y dependencias para cada cambio.', 'Evidencias de autorización formal previa al despliegue.', 'Registros de revisión posterior a la implementación (PIR).']::text[],
+      'Prueba de recorrido de punta a punta: Tomar una muestra de cambios desplegados y verificar registros de solicitud, análisis de riesgos, autorización y revisión posterior.',
+      'No conformidad mayor y fallas severas en producción por ejecución de cambios al margen de los controles del SGS.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1096,11 +1096,11 @@ BEGIN
       framework_id = v_iso_id,
       source_id = v_source_id,
       category = 'Habilitación del cambio',
-      reference_text = 'Cláusula 8: Operación del SGS, Subcláusula 8.5.1: Gestión del cambio (Parte 5, Subsección 5.3; Parte 7, págs. 21, 28)',
-      control_objective = 'Garantizar que todos los cambios en los servicios y componentes del SGS sean evaluados, autorizados formalmente, implementados y revisados de forma controlada.',
-      expected_evidence = ARRAY['Política y procedimiento documentado del proceso de gestión del cambio (8.5.1).', 'Registros de evaluación de riesgos, impacto y dependencias para solicitudes de cambio (8.5.1).', 'Evidencia documentada de aprobación previa por la autoridad designada antes del despliegue (8.5.1).', 'Registros de revisión post-implementación para verificar el logro de los resultados previstos.']::text[],
-      audit_test = 'Tomar una muestra representativa de cambios implementados en entornos operativos y verificar de extremo a extremo la existencia de registros de solicitud, evaluación de impacto, autorización previa y revisión posterior.',
-      associated_risk = 'No conformidad mayor por cambios ejecutados al margen del SGS y riesgos operacionales graves por fallas no previstas en servicios en producción.',
+      reference_text = 'ISO/IEC 20000-1:2018 — Cláusula 8.5.1 (Gestión del cambio)',
+      control_objective = 'Evaluar el impacto, autorizar previamente y revisar de manera controlada todo cambio en los servicios y componentes del SGS.',
+      expected_evidence = ARRAY['Política y procedimiento documentado de gestión del cambio (8.5.1).', 'Registros de evaluación de riesgos, impacto y dependencias para cada cambio.', 'Evidencias de autorización formal previa al despliegue.', 'Registros de revisión posterior a la implementación (PIR).']::text[],
+      audit_test = 'Prueba de recorrido de punta a punta: Tomar una muestra de cambios desplegados y verificar registros de solicitud, análisis de riesgos, autorización y revisión posterior.',
+      associated_risk = 'No conformidad mayor y fallas severas en producción por ejecución de cambios al margen de los controles del SGS.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1187,11 +1187,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Seguridad de la información',
-      'Práctica de gestión general: Gestión de la seguridad de la información (Parte 1, Subsección 1.2; Parte 4, Subsección 4.3, págs. 4, 15)',
-      'Proteger la información operativa y estratégica de la organización preservando su confidencialidad, integridad y disponibilidad conforme a las expectativas del negocio.',
-      ARRAY['Política general de seguridad de la información formalizada y aprobada por la dirección.', 'Criterios de clasificación y etiquetado de la información según su criticidad.', 'Registros de evaluación de riesgos de seguridad sobre servicios y datos.', 'Pendiente de verificar: estructura documental oficial detallada en la guía de práctica específica de ITIL 4.']::text[],
-      'Inspeccionar la política y directrices de seguridad vigentes, comprobando su difusión al personal y su alineación con los requerimientos de garantía comprometidos con los clientes.',
-      'Fugas de datos, alteración no autorizada de registros o indisponibilidad del servicio, provocando pérdidas financieras y deterioro de la confianza.',
+      'ITIL 4 — Práctica de Gestión de Seguridad de la Información (Sección 4.3)',
+      'Salvaguardar la información institucional preservando su confidencialidad, integridad y disponibilidad según los requerimientos del negocio.',
+      ARRAY['Política general de seguridad de la información aprobada por la dirección.', 'Criterios y procedimientos de clasificación y etiquetado de activos de información.', 'Matriz o registro de riesgos de seguridad de la información evaluados.']::text[],
+      'Inspección documental: Revisar la política de seguridad vigente, su formalización directiva y su alineación con los acuerdos de nivel de servicio (SLA).',
+      'Fuga de datos confidenciales, alteración no autorizada de registros o parálisis operativa por vulnerabilidades no gestionadas.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1200,11 +1200,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Seguridad de la información',
-      reference_text = 'Práctica de gestión general: Gestión de la seguridad de la información (Parte 1, Subsección 1.2; Parte 4, Subsección 4.3, págs. 4, 15)',
-      control_objective = 'Proteger la información operativa y estratégica de la organización preservando su confidencialidad, integridad y disponibilidad conforme a las expectativas del negocio.',
-      expected_evidence = ARRAY['Política general de seguridad de la información formalizada y aprobada por la dirección.', 'Criterios de clasificación y etiquetado de la información según su criticidad.', 'Registros de evaluación de riesgos de seguridad sobre servicios y datos.', 'Pendiente de verificar: estructura documental oficial detallada en la guía de práctica específica de ITIL 4.']::text[],
-      audit_test = 'Inspeccionar la política y directrices de seguridad vigentes, comprobando su difusión al personal y su alineación con los requerimientos de garantía comprometidos con los clientes.',
-      associated_risk = 'Fugas de datos, alteración no autorizada de registros o indisponibilidad del servicio, provocando pérdidas financieras y deterioro de la confianza.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Seguridad de la Información (Sección 4.3)',
+      control_objective = 'Salvaguardar la información institucional preservando su confidencialidad, integridad y disponibilidad según los requerimientos del negocio.',
+      expected_evidence = ARRAY['Política general de seguridad de la información aprobada por la dirección.', 'Criterios y procedimientos de clasificación y etiquetado de activos de información.', 'Matriz o registro de riesgos de seguridad de la información evaluados.']::text[],
+      audit_test = 'Inspección documental: Revisar la política de seguridad vigente, su formalización directiva y su alineación con los acuerdos de nivel de servicio (SLA).',
+      associated_risk = 'Fuga de datos confidenciales, alteración no autorizada de registros o parálisis operativa por vulnerabilidades no gestionadas.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1308,11 +1308,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Seguridad de la información',
-      'Práctica de gestión general: Gestión de la seguridad de la información (Parte 4, Subsección 4.3, pág. 15)',
-      'Restringir el acceso lógico y físico a los recursos tecnológicos garantizando que únicamente usuarios autorizados interactúen con la información requerida.',
-      ARRAY['Matriz de roles, perfiles y privilegios de acceso formalizada por servicio.', 'Registros de solicitudes, autorizaciones y altas/bajas de usuarios en plataformas activas.', 'Evidencia de revisiones periódicas de cuentas privilegiadas y administrativas.', 'Pendiente de verificar: guía técnica de mecanismos de autenticación multifactor según publicaciones avanzadas de ITIL 4.']::text[],
-      'Muestrear cuentas activas con privilegios elevados en infraestructura crítica y verificar su autorización formal, así como la inmediata deshabilitación de accesos a personal desvinculado.',
-      'Accesos no autorizados a información confidencial y modificaciones indebidas en sistemas productivos por debilidades en la segregación de perfiles.',
+      'ITIL 4 — Práctica de Gestión de Seguridad de la Información: Control de Accesos',
+      'Restringir el acceso físico y lógico garantizando el principio de privilegio mínimo y la segregación de funciones.',
+      ARRAY['Matriz de roles y privilegios de acceso formalizada por sistema y servicio.', 'Formatos o tickets de solicitud, aprobación y deshabilitación de cuentas de usuario.', 'Evidencias de revisiones periódicas de cuentas administrativas y privilegiadas.']::text[],
+      'Inspección técnica y muestreo: Verificar cuentas activas con permisos de administrador y comprobar la revocación inmediata de accesos a colaboradores desvinculados.',
+      'Acceso no autorizado a datos sensibles y modificaciones indebidas en sistemas productivos por debilidades en la segregación de perfiles.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1321,11 +1321,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Seguridad de la información',
-      reference_text = 'Práctica de gestión general: Gestión de la seguridad de la información (Parte 4, Subsección 4.3, pág. 15)',
-      control_objective = 'Restringir el acceso lógico y físico a los recursos tecnológicos garantizando que únicamente usuarios autorizados interactúen con la información requerida.',
-      expected_evidence = ARRAY['Matriz de roles, perfiles y privilegios de acceso formalizada por servicio.', 'Registros de solicitudes, autorizaciones y altas/bajas de usuarios en plataformas activas.', 'Evidencia de revisiones periódicas de cuentas privilegiadas y administrativas.', 'Pendiente de verificar: guía técnica de mecanismos de autenticación multifactor según publicaciones avanzadas de ITIL 4.']::text[],
-      audit_test = 'Muestrear cuentas activas con privilegios elevados en infraestructura crítica y verificar su autorización formal, así como la inmediata deshabilitación de accesos a personal desvinculado.',
-      associated_risk = 'Accesos no autorizados a información confidencial y modificaciones indebidas en sistemas productivos por debilidades en la segregación de perfiles.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Seguridad de la Información: Control de Accesos',
+      control_objective = 'Restringir el acceso físico y lógico garantizando el principio de privilegio mínimo y la segregación de funciones.',
+      expected_evidence = ARRAY['Matriz de roles y privilegios de acceso formalizada por sistema y servicio.', 'Formatos o tickets de solicitud, aprobación y deshabilitación de cuentas de usuario.', 'Evidencias de revisiones periódicas de cuentas administrativas y privilegiadas.']::text[],
+      audit_test = 'Inspección técnica y muestreo: Verificar cuentas activas con permisos de administrador y comprobar la revocación inmediata de accesos a colaboradores desvinculados.',
+      associated_risk = 'Acceso no autorizado a datos sensibles y modificaciones indebidas en sistemas productivos por debilidades en la segregación de perfiles.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1429,11 +1429,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Seguridad de la información',
-      'Práctica de gestión general: Gestión de la seguridad de la información (Parte 4, Subsecciones 4.2 y 4.3, págs. 13, 15)',
-      'Detectar, analizar y contener de forma oportuna eventos y vulnerabilidades de seguridad para minimizar el impacto de brechas operativas.',
-      ARRAY['Procedimiento de escalamiento y atención de incidentes de seguridad de la información.', 'Bitácoras de monitoreo y alertas generadas por herramientas de seguridad.', 'Registros de investigación, contención y cierre de incidentes de seguridad reportados.', 'Pendiente de verificar: especificación de plazos obligatorios de notificación externa en guías oficiales de PeopleCert.']::text[],
-      'Seleccionar una muestra de alertas de seguridad del periodo auditado y validar la trazabilidad del ticket de incidente, los tiempos de contención y la aplicación de contramedidas.',
-      'Exfiltración sostenida de datos sensibles e impacto regulatorio adverso debido a respuestas tardías ante ataques o intrusiones.',
+      'ITIL 4 — Práctica de Gestión de Seguridad de la Información: Respuesta a Incidentes',
+      'Detectar, investigar, contener y mitigar oportunamente eventos y vulnerabilidades para minimizar brechas de seguridad.',
+      ARRAY['Procedimiento documentado de respuesta y escalamiento ante incidentes de seguridad.', 'Registros de bitácoras (logs) de monitoreo y alertas de seguridad generadas.', 'Informes de análisis forense, contención y cierre de incidentes de seguridad.']::text[],
+      'Inspección de logs y tickets: Muestrear alertas de seguridad del periodo y verificar la trazabilidad de la respuesta, tiempos de contención y contramedidas aplicadas.',
+      'Exfiltración masiva de datos y sanciones legales o regulatorias derivadas de una respuesta tardía o inadecuada ante ciberataques.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1442,11 +1442,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Seguridad de la información',
-      reference_text = 'Práctica de gestión general: Gestión de la seguridad de la información (Parte 4, Subsecciones 4.2 y 4.3, págs. 13, 15)',
-      control_objective = 'Detectar, analizar y contener de forma oportuna eventos y vulnerabilidades de seguridad para minimizar el impacto de brechas operativas.',
-      expected_evidence = ARRAY['Procedimiento de escalamiento y atención de incidentes de seguridad de la información.', 'Bitácoras de monitoreo y alertas generadas por herramientas de seguridad.', 'Registros de investigación, contención y cierre de incidentes de seguridad reportados.', 'Pendiente de verificar: especificación de plazos obligatorios de notificación externa en guías oficiales de PeopleCert.']::text[],
-      audit_test = 'Seleccionar una muestra de alertas de seguridad del periodo auditado y validar la trazabilidad del ticket de incidente, los tiempos de contención y la aplicación de contramedidas.',
-      associated_risk = 'Exfiltración sostenida de datos sensibles e impacto regulatorio adverso debido a respuestas tardías ante ataques o intrusiones.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Seguridad de la Información: Respuesta a Incidentes',
+      control_objective = 'Detectar, investigar, contener y mitigar oportunamente eventos y vulnerabilidades para minimizar brechas de seguridad.',
+      expected_evidence = ARRAY['Procedimiento documentado de respuesta y escalamiento ante incidentes de seguridad.', 'Registros de bitácoras (logs) de monitoreo y alertas de seguridad generadas.', 'Informes de análisis forense, contención y cierre de incidentes de seguridad.']::text[],
+      audit_test = 'Inspección de logs y tickets: Muestrear alertas de seguridad del periodo y verificar la trazabilidad de la respuesta, tiempos de contención y contramedidas aplicadas.',
+      associated_risk = 'Exfiltración masiva de datos y sanciones legales o regulatorias derivadas de una respuesta tardía o inadecuada ante ciberataques.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1550,11 +1550,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de activos de TI',
-      'Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)',
-      'Planificar y administrar integralmente el ciclo de vida de los activos de TI para optimizar costos, mitigar riesgos y maximizar el valor organizacional.',
-      ARRAY['Política y directrices de gestión de activos de TI formalizadas.', 'Procedimientos de incorporación, asignación, mantenimiento y desincorporación de activos.', 'Informes de análisis financiero y costo total de propiedad (TCO) de activos de TI.', 'Pendiente de verificar: modelos de madurez ITAM específicos en la literatura oficial de Axelos/PeopleCert.']::text[],
-      'Examinar la documentación del ciclo de vida de activos y constatar que existan autorizaciones formales en las fases de adquisición y baja de equipamiento tecnológico.',
-      'Gastos innecesarios en infraestructura redundante y pérdida de valor por falta de trazabilidad en las etapas de vida de los activos.',
+      'ITIL 4 — Práctica de Gestión de Activos de TI (ITAM) (Sección 4.2)',
+      'Planificar y controlar integralmente el ciclo de vida de los activos de TI para maximizar el valor y optimizar costos operativos.',
+      ARRAY['Política y manual documentado de gestión de activos tecnológicos.', 'Procedimientos de adquisición, asignación, mantenimiento y baja de equipos.', 'Informes de costo total de propiedad (TCO) y amortización de infraestructura.']::text[],
+      'Inspección documental: Examinar los procedimientos del ciclo de vida y verificar las autorizaciones formales en las fases de adquisición y disposición final de equipos.',
+      'Gastos innecesarios en compras redundantes y pérdida de control sobre activos obsoletos o desincorporados.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1563,11 +1563,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de activos de TI',
-      reference_text = 'Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)',
-      control_objective = 'Planificar y administrar integralmente el ciclo de vida de los activos de TI para optimizar costos, mitigar riesgos y maximizar el valor organizacional.',
-      expected_evidence = ARRAY['Política y directrices de gestión de activos de TI formalizadas.', 'Procedimientos de incorporación, asignación, mantenimiento y desincorporación de activos.', 'Informes de análisis financiero y costo total de propiedad (TCO) de activos de TI.', 'Pendiente de verificar: modelos de madurez ITAM específicos en la literatura oficial de Axelos/PeopleCert.']::text[],
-      audit_test = 'Examinar la documentación del ciclo de vida de activos y constatar que existan autorizaciones formales en las fases de adquisición y baja de equipamiento tecnológico.',
-      associated_risk = 'Gastos innecesarios en infraestructura redundante y pérdida de valor por falta de trazabilidad en las etapas de vida de los activos.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Activos de TI (ITAM) (Sección 4.2)',
+      control_objective = 'Planificar y controlar integralmente el ciclo de vida de los activos de TI para maximizar el valor y optimizar costos operativos.',
+      expected_evidence = ARRAY['Política y manual documentado de gestión de activos tecnológicos.', 'Procedimientos de adquisición, asignación, mantenimiento y baja de equipos.', 'Informes de costo total de propiedad (TCO) y amortización de infraestructura.']::text[],
+      audit_test = 'Inspección documental: Examinar los procedimientos del ciclo de vida y verificar las autorizaciones formales en las fases de adquisición y disposición final de equipos.',
+      associated_risk = 'Gastos innecesarios en compras redundantes y pérdida de control sobre activos obsoletos o desincorporados.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1671,11 +1671,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de activos de TI',
-      'Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)',
-      'Mantener un inventario exhaustivo, actualizado y confiable de todos los activos tecnológicos de hardware y software que respaldan los servicios.',
-      ARRAY['Registro centralizado o repositorio de inventario de activos de hardware y software.', 'Actas de asignación y responsivas firmadas por los custodios de los activos.', 'Informes periódicos de tomas físicas e inventarios rotativos de equipos tecnológicos.', 'Pendiente de verificar: herramientas de descubrimiento automático homologadas en publicaciones complementarias de ITIL 4.']::text[],
-      'Ejecutar una prueba física de doble vía: cotejar una muestra de activos físicos del centro de datos u oficinas contra el inventario y, a la inversa, rastrear activos del inventario en su ubicación física.',
-      'Extravío, sustracción no detectada o abandono de activos tecnológicos, además de distorsión en los estados contables de la organización.',
+      'ITIL 4 — Práctica de Gestión de Activos de TI: Inventario (Sección 4.2)',
+      'Mantener un inventario preciso, confiable y actualizado de todos los activos de hardware y software que soportan los servicios.',
+      ARRAY['Base de datos o repositorio centralizado de inventario de hardware y software.', 'Actas de entrega y recepción de equipos firmadas por los custodios.', 'Reportes de tomas físicas y conciliación periódica de activos tecnológicos.']::text[],
+      'Observación física y conciliación de doble vía: Contrastar una muestra de equipos físicos contra el inventario registrado y rastrear activos del inventario en su ubicación física.',
+      'Pérdida o sustracción de equipos sin detectar, y distorsión en los reportes financieros y contables de la organización.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1684,11 +1684,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de activos de TI',
-      reference_text = 'Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)',
-      control_objective = 'Mantener un inventario exhaustivo, actualizado y confiable de todos los activos tecnológicos de hardware y software que respaldan los servicios.',
-      expected_evidence = ARRAY['Registro centralizado o repositorio de inventario de activos de hardware y software.', 'Actas de asignación y responsivas firmadas por los custodios de los activos.', 'Informes periódicos de tomas físicas e inventarios rotativos de equipos tecnológicos.', 'Pendiente de verificar: herramientas de descubrimiento automático homologadas en publicaciones complementarias de ITIL 4.']::text[],
-      audit_test = 'Ejecutar una prueba física de doble vía: cotejar una muestra de activos físicos del centro de datos u oficinas contra el inventario y, a la inversa, rastrear activos del inventario en su ubicación física.',
-      associated_risk = 'Extravío, sustracción no detectada o abandono de activos tecnológicos, además de distorsión en los estados contables de la organización.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Activos de TI: Inventario (Sección 4.2)',
+      control_objective = 'Mantener un inventario preciso, confiable y actualizado de todos los activos de hardware y software que soportan los servicios.',
+      expected_evidence = ARRAY['Base de datos o repositorio centralizado de inventario de hardware y software.', 'Actas de entrega y recepción de equipos firmadas por los custodios.', 'Reportes de tomas físicas y conciliación periódica de activos tecnológicos.']::text[],
+      audit_test = 'Observación física y conciliación de doble vía: Contrastar una muestra de equipos físicos contra el inventario registrado y rastrear activos del inventario en su ubicación física.',
+      associated_risk = 'Pérdida o sustracción de equipos sin detectar, y distorsión en los reportes financieros y contables de la organización.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1792,11 +1792,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de activos de TI',
-      'Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)',
-      'Controlar el uso y asignación de licencias de software garantizando el cumplimiento contractual y legal frente a proveedores.',
-      ARRAY['Balance de posición de licencias (licencias adquiridas frente a software desplegado e instalado).', 'Contratos vigentes, certificados de autenticidad y facturas de compra de licenciamiento.', 'Reportes de auditoría interna de licenciamiento de software.', 'Pendiente de verificar: criterios de métricas de uso de software en la nube (SaaS) en el temario Foundation disponible.']::text[],
-      'Comparar el inventario de software instalado obtenido mediante herramientas de descubrimiento contra los derechos contractuales y contratos de licenciamiento adquiridos.',
-      'Sanciones financieras severas por uso no autorizado de software o pagos excesivos por licencias inactivas no reclamadas.',
+      'ITIL 4 — Práctica de Gestión de Activos de TI: Licenciamiento (SAM)',
+      'Controlar el uso de software asegurando el cumplimiento legal y contractual de licencias frente a los fabricantes.',
+      ARRAY['Matriz de conciliación de licencias (software instalado vs. licencias adquiridas).', 'Contratos vigentes, facturas y certificados de titularidad de licencias.', 'Reportes de auditorías internas de Software Asset Management (SAM).']::text[],
+      'Inspección técnica mediante CAATs: Comparar reportes de software instalado extraídos mediante herramientas de escaneo contra los derechos de uso adquiridos.',
+      'Demandas legales y multas millonarias por uso de software no autorizado o pago excesivo por licenciamiento ocioso.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1805,11 +1805,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de activos de TI',
-      reference_text = 'Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)',
-      control_objective = 'Controlar el uso y asignación de licencias de software garantizando el cumplimiento contractual y legal frente a proveedores.',
-      expected_evidence = ARRAY['Balance de posición de licencias (licencias adquiridas frente a software desplegado e instalado).', 'Contratos vigentes, certificados de autenticidad y facturas de compra de licenciamiento.', 'Reportes de auditoría interna de licenciamiento de software.', 'Pendiente de verificar: criterios de métricas de uso de software en la nube (SaaS) en el temario Foundation disponible.']::text[],
-      audit_test = 'Comparar el inventario de software instalado obtenido mediante herramientas de descubrimiento contra los derechos contractuales y contratos de licenciamiento adquiridos.',
-      associated_risk = 'Sanciones financieras severas por uso no autorizado de software o pagos excesivos por licencias inactivas no reclamadas.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de Activos de TI: Licenciamiento (SAM)',
+      control_objective = 'Controlar el uso de software asegurando el cumplimiento legal y contractual de licencias frente a los fabricantes.',
+      expected_evidence = ARRAY['Matriz de conciliación de licencias (software instalado vs. licencias adquiridas).', 'Contratos vigentes, facturas y certificados de titularidad de licencias.', 'Reportes de auditorías internas de Software Asset Management (SAM).']::text[],
+      audit_test = 'Inspección técnica mediante CAATs: Comparar reportes de software instalado extraídos mediante herramientas de escaneo contra los derechos de uso adquiridos.',
+      associated_risk = 'Demandas legales y multas millonarias por uso de software no autorizado o pago excesivo por licenciamiento ocioso.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -1913,11 +1913,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de la configuración del servicio',
-      'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 8, págs. 14, 29)',
-      'Identificar y mantener información precisa y estandarizada sobre los componentes requeridos para la entrega y operación de los servicios.',
-      ARRAY['Criterios documentados de alcance y definición de Elementos de Configuración (CIs).', 'Estructura estándar de atributos requeridos por tipología de CI (versión, estado, responsable, ubicación).', 'Procedimiento para el alta, modificación y retiro de registros de CIs.', 'Pendiente de verificar: taxonomía detallada de CIs lógicos vs. físicos en la guía de práctica de ITIL 4.']::text[],
-      'Seleccionar una muestra de servicios en producción y revisar que sus componentes críticos estén catalogados como CIs con todos sus atributos mandatorios completos en el repositorio.',
-      'Errores en la toma de decisiones operativas por falta de visibilidad técnica sobre los componentes que sostienen los servicios.',
+      'ITIL 4 — Práctica de Gestión de la Configuración del Servicio (Sección 4.2)',
+      'Identificar y clasificar los componentes (CIs) requeridos para prestar un servicio, manteniendo sus atributos normalizados.',
+      ARRAY['Criterios formalizados para la identificación y alcance de Elementos de Configuración (CIs).', 'Estructura estandarizada de atributos obligatorios (tipo, versión, responsable, estado).', 'Procedimiento de actualización continua de altas, bajas y modificaciones de CIs.']::text[],
+      'Inspección de registros: Tomar una muestra de servicios en producción y comprobar que sus componentes críticos estén dados de alta como CIs con atributos completos.',
+      'Incapacidad técnica para diagnosticar fallas o evaluar impactos por desconocimiento de los componentes que integran el servicio.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -1926,11 +1926,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de la configuración del servicio',
-      reference_text = 'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 8, págs. 14, 29)',
-      control_objective = 'Identificar y mantener información precisa y estandarizada sobre los componentes requeridos para la entrega y operación de los servicios.',
-      expected_evidence = ARRAY['Criterios documentados de alcance y definición de Elementos de Configuración (CIs).', 'Estructura estándar de atributos requeridos por tipología de CI (versión, estado, responsable, ubicación).', 'Procedimiento para el alta, modificación y retiro de registros de CIs.', 'Pendiente de verificar: taxonomía detallada de CIs lógicos vs. físicos en la guía de práctica de ITIL 4.']::text[],
-      audit_test = 'Seleccionar una muestra de servicios en producción y revisar que sus componentes críticos estén catalogados como CIs con todos sus atributos mandatorios completos en el repositorio.',
-      associated_risk = 'Errores en la toma de decisiones operativas por falta de visibilidad técnica sobre los componentes que sostienen los servicios.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de la Configuración del Servicio (Sección 4.2)',
+      control_objective = 'Identificar y clasificar los componentes (CIs) requeridos para prestar un servicio, manteniendo sus atributos normalizados.',
+      expected_evidence = ARRAY['Criterios formalizados para la identificación y alcance de Elementos de Configuración (CIs).', 'Estructura estandarizada de atributos obligatorios (tipo, versión, responsable, estado).', 'Procedimiento de actualización continua de altas, bajas y modificaciones de CIs.']::text[],
+      audit_test = 'Inspección de registros: Tomar una muestra de servicios en producción y comprobar que sus componentes críticos estén dados de alta como CIs con atributos completos.',
+      associated_risk = 'Incapacidad técnica para diagnosticar fallas o evaluar impactos por desconocimiento de los componentes que integran el servicio.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -2034,11 +2034,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de la configuración del servicio',
-      'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 8, págs. 14, 29)',
-      'Mantener en la CMDB las relaciones e interdependencias entre CIs para respaldar la evaluación de impacto en incidentes, problemas y cambios.',
-      ARRAY['Repositorio o base de datos de gestión de la configuración (CMDB) operativo y mantenido.', 'Diagramas lógicos de arquitectura o mapas de dependencias de servicios derivados de la CMDB.', 'Evidencia del uso de la CMDB en las solicitudes de cambio para análisis de impacto técnico.', 'Pendiente de verificar: arquitectura de integración con el Sistema de Gestión de la Configuración (CMS).']::text[],
-      'Verificar en la CMDB la cadena de dependencias de un servicio crítico (aplicación, base de datos, servidor y red) y corroborar que se utilizó para proyectar impactos en cambios recientes.',
-      'Despliegue de cambios fallidos o diagnóstico incorrecto de incidentes graves por desconocimiento de las dependencias e interconexiones de los sistemas.',
+      'ITIL 4 — Práctica de Gestión de la Configuración: Repositorio CMDB',
+      'Modelar y mantener en la CMDB las relaciones e interdependencias entre CIs para respaldar la gestión operativa y de cambios.',
+      ARRAY['Base de datos de configuración (CMDB) operativa y administrada.', 'Mapas de dependencias y diagramas lógicos de arquitectura entre componentes y servicios.', 'Evidencias de consulta de la CMDB en las solicitudes de análisis de impacto de cambios.']::text[],
+      'Inspección técnica y re-ejecución: Consultar en la CMDB la topología de un servicio crítico y verificar que sus relaciones e interdependencias reflejen el entorno real.',
+      'Despliegue de cambios fallidos y tiempos excesivos de recuperación por desconocimiento de las dependencias lógicas del servicio.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -2047,11 +2047,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de la configuración del servicio',
-      reference_text = 'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 8, págs. 14, 29)',
-      control_objective = 'Mantener en la CMDB las relaciones e interdependencias entre CIs para respaldar la evaluación de impacto en incidentes, problemas y cambios.',
-      expected_evidence = ARRAY['Repositorio o base de datos de gestión de la configuración (CMDB) operativo y mantenido.', 'Diagramas lógicos de arquitectura o mapas de dependencias de servicios derivados de la CMDB.', 'Evidencia del uso de la CMDB en las solicitudes de cambio para análisis de impacto técnico.', 'Pendiente de verificar: arquitectura de integración con el Sistema de Gestión de la Configuración (CMS).']::text[],
-      audit_test = 'Verificar en la CMDB la cadena de dependencias de un servicio crítico (aplicación, base de datos, servidor y red) y corroborar que se utilizó para proyectar impactos en cambios recientes.',
-      associated_risk = 'Despliegue de cambios fallidos o diagnóstico incorrecto de incidentes graves por desconocimiento de las dependencias e interconexiones de los sistemas.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de la Configuración: Repositorio CMDB',
+      control_objective = 'Modelar y mantener en la CMDB las relaciones e interdependencias entre CIs para respaldar la gestión operativa y de cambios.',
+      expected_evidence = ARRAY['Base de datos de configuración (CMDB) operativa y administrada.', 'Mapas de dependencias y diagramas lógicos de arquitectura entre componentes y servicios.', 'Evidencias de consulta de la CMDB en las solicitudes de análisis de impacto de cambios.']::text[],
+      audit_test = 'Inspección técnica y re-ejecución: Consultar en la CMDB la topología de un servicio crítico y verificar que sus relaciones e interdependencias reflejen el entorno real.',
+      associated_risk = 'Despliegue de cambios fallidos y tiempos excesivos de recuperación por desconocimiento de las dependencias lógicas del servicio.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -2155,11 +2155,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de la configuración del servicio',
-      'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2, pág. 14)',
-      'Validar periódicamente que los registros de la CMDB reflejen con exactitud la infraestructura real instalada en los entornos activos.',
-      ARRAY['Programa o procedimiento formal de auditorías periódicas de configuración.', 'Reportes de conciliación entre registros de la CMDB y herramientas automáticas de escaneo de red.', 'Bitácora de discrepancias identificadas y plan de remediación de CIs desactualizados.', 'Pendiente de verificar: umbrales de tolerancia de exactitud recomendados en la documentación técnica de ITIL 4.']::text[],
-      'Ejecutar un barrido de red o cotejar un reporte de activos virtualizados en hipervisores frente a la CMDB, identificando elementos en producción no registrados o dados de baja erróneamente.',
-      'Degradación de la confianza operativa en la CMDB, provocando ceguera administrativa sobre modificaciones no autorizadas en producción.',
+      'ITIL 4 — Práctica de Gestión de la Configuración: Conciliación',
+      'Validar periódicamente que los registros de la CMDB correspondan con exactitud a la infraestructura tecnológica desplegada.',
+      ARRAY['Programa y calendario de auditorías periódicas de configuración.', 'Reportes de conciliación entre la CMDB y herramientas de descubrimiento de red.', 'Bitácora de discrepancias detectadas y planes de remediación ejecutados.']::text[],
+      'Inspección con CAATs y conciliación: Cruzar reportes de herramientas de descubrimiento automático de red frente a la CMDB e identificar elementos no registrados o desactualizados.',
+      'Pérdida de integridad de la información técnica, derivando en decisiones operativas erróneas basadas en datos obsoletos.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -2168,11 +2168,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de la configuración del servicio',
-      reference_text = 'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2, pág. 14)',
-      control_objective = 'Validar periódicamente que los registros de la CMDB reflejen con exactitud la infraestructura real instalada en los entornos activos.',
-      expected_evidence = ARRAY['Programa o procedimiento formal de auditorías periódicas de configuración.', 'Reportes de conciliación entre registros de la CMDB y herramientas automáticas de escaneo de red.', 'Bitácora de discrepancias identificadas y plan de remediación de CIs desactualizados.', 'Pendiente de verificar: umbrales de tolerancia de exactitud recomendados en la documentación técnica de ITIL 4.']::text[],
-      audit_test = 'Ejecutar un barrido de red o cotejar un reporte de activos virtualizados en hipervisores frente a la CMDB, identificando elementos en producción no registrados o dados de baja erróneamente.',
-      associated_risk = 'Degradación de la confianza operativa en la CMDB, provocando ceguera administrativa sobre modificaciones no autorizadas en producción.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de la Configuración: Conciliación',
+      control_objective = 'Validar periódicamente que los registros de la CMDB correspondan con exactitud a la infraestructura tecnológica desplegada.',
+      expected_evidence = ARRAY['Programa y calendario de auditorías periódicas de configuración.', 'Reportes de conciliación entre la CMDB y herramientas de descubrimiento de red.', 'Bitácora de discrepancias detectadas y planes de remediación ejecutados.']::text[],
+      audit_test = 'Inspección con CAATs y conciliación: Cruzar reportes de herramientas de descubrimiento automático de red frente a la CMDB e identificar elementos no registrados o desactualizados.',
+      associated_risk = 'Pérdida de integridad de la información técnica, derivando en decisiones operativas erróneas basadas en datos obsoletos.',
       published = true
     WHERE id = v_card_id;
   END IF;
@@ -2276,11 +2276,11 @@ BEGIN
       v_itil_id,
       v_source_id,
       'Gestión de la configuración del servicio',
-      'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 7, págs. 14, 28)',
-      'Establecer y salvaguardar líneas base aprobadas de configuración para permitir reconstrucciones seguras y controlar desviaciones operativas.',
-      ARRAY['Registros formales de aprobación de líneas base de configuración (baselines) por versión de servicio.', 'Repositorios seguros de imágenes maestras o plantillas de configuración versionadas.', 'Registros de detección y corrección de desvíos de configuración (configuration drift).', 'Pendiente de verificar: criterios de gestión de configuración inmutable (IaC) en publicaciones avanzadas de ITIL 4.']::text[],
-      'Seleccionar servidores o instancias en producción y comparar sus parámetros de configuración y versiones de software instaladas frente a la línea base aprobada.',
-      'Desestabilización de entornos por desvíos no documentados y dificultad para recuperar servicios en caso de contingencia.',
+      'ITIL 4 — Práctica de Gestión de la Configuración: Líneas Base (Baselines)',
+      'Establecer y proteger líneas base aprobadas de configuración para asegurar despliegues consistentes y detectar desvíos no autorizados.',
+      ARRAY['Documentos de formalización y aprobación de líneas base por versión de servicio.', 'Plantillas maestras o repositorios de imágenes de configuración versionadas.', 'Reportes de monitoreo de control de desvíos de configuración (configuration drift).']::text[],
+      'Inspección técnica: Seleccionar servidores o instancias en producción y comparar sus parámetros de configuración frente a la línea base formalmente aprobada.',
+      'Desestabilización de entornos por cambios no documentados y dificultad extrema para restaurar servicios a un estado confiable.',
       true
     ) RETURNING id INTO v_card_id;
   ELSE
@@ -2289,11 +2289,11 @@ BEGIN
       framework_id = v_itil_id,
       source_id = v_source_id,
       category = 'Gestión de la configuración del servicio',
-      reference_text = 'Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 7, págs. 14, 28)',
-      control_objective = 'Establecer y salvaguardar líneas base aprobadas de configuración para permitir reconstrucciones seguras y controlar desviaciones operativas.',
-      expected_evidence = ARRAY['Registros formales de aprobación de líneas base de configuración (baselines) por versión de servicio.', 'Repositorios seguros de imágenes maestras o plantillas de configuración versionadas.', 'Registros de detección y corrección de desvíos de configuración (configuration drift).', 'Pendiente de verificar: criterios de gestión de configuración inmutable (IaC) en publicaciones avanzadas de ITIL 4.']::text[],
-      audit_test = 'Seleccionar servidores o instancias en producción y comparar sus parámetros de configuración y versiones de software instaladas frente a la línea base aprobada.',
-      associated_risk = 'Desestabilización de entornos por desvíos no documentados y dificultad para recuperar servicios en caso de contingencia.',
+      reference_text = 'ITIL 4 — Práctica de Gestión de la Configuración: Líneas Base (Baselines)',
+      control_objective = 'Establecer y proteger líneas base aprobadas de configuración para asegurar despliegues consistentes y detectar desvíos no autorizados.',
+      expected_evidence = ARRAY['Documentos de formalización y aprobación de líneas base por versión de servicio.', 'Plantillas maestras o repositorios de imágenes de configuración versionadas.', 'Reportes de monitoreo de control de desvíos de configuración (configuration drift).']::text[],
+      audit_test = 'Inspección técnica: Seleccionar servidores o instancias en producción y comparar sus parámetros de configuración frente a la línea base formalmente aprobada.',
+      associated_risk = 'Desestabilización de entornos por cambios no documentados y dificultad extrema para restaurar servicios a un estado confiable.',
       published = true
     WHERE id = v_card_id;
   END IF;

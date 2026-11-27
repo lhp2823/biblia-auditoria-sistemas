@@ -342,7 +342,7 @@ function createAuditCardElement(card) {
   cardDiv.className = `audit-card ${isItil ? 'itil-card' : 'iso-card'}`;
   cardDiv.setAttribute('id', `card-${card.code}`);
 
-  // Evidencias esperadas: lista HTML limpia
+  // Evidencias esperadas: viñetas cortas
   let evidenceHtml = '';
   if (card.expectedEvidence && card.expectedEvidence.length > 0) {
     const itemsHtml = card.expectedEvidence.map(item => `
@@ -362,7 +362,7 @@ function createAuditCardElement(card) {
             <line x1="16" y1="17" x2="8" y2="17"/>
             <polyline points="10 9 9 9 8 9"/>
           </svg>
-          <span>Evidencias Esperadas de Auditoría</span>
+          <span>3. Evidencia Esperada en Auditoría</span>
         </div>
         <ul class="evidence-list">
           ${itemsHtml}
@@ -371,7 +371,7 @@ function createAuditCardElement(card) {
     `;
   }
 
-  // Objetivo de control (solo si existe)
+  // Objetivo de control (máximo 2 líneas)
   const objectiveHtml = card.controlObjective ? `
     <div class="audit-section objective-box">
       <div class="section-label">
@@ -380,13 +380,13 @@ function createAuditCardElement(card) {
           <circle cx="12" cy="12" r="6"/>
           <circle cx="12" cy="12" r="2"/>
         </svg>
-        <span>Objetivo de Control</span>
+        <span>2. Objetivo de Control</span>
       </div>
-      <div>${escapeHtml(card.controlObjective)}</div>
+      <div class="section-text">${escapeHtml(card.controlObjective)}</div>
     </div>
   ` : '';
 
-  // Prueba o técnica de auditoría (solo si existe)
+  // Prueba o técnica de auditoría recomendada
   const testHtml = card.auditTest ? `
     <div class="audit-section test-box">
       <div class="section-label">
@@ -395,13 +395,13 @@ function createAuditCardElement(card) {
           <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           <path d="m9 11 2 2 4-4"/>
         </svg>
-        <span>Prueba o Técnica de Auditoría Recomendada</span>
+        <span>4. Prueba / Técnica Recomendada</span>
       </div>
-      <div>${escapeHtml(card.auditTest)}</div>
+      <div class="section-text">${escapeHtml(card.auditTest)}</div>
     </div>
   ` : '';
 
-  // Riesgo asociado (solo si existe)
+  // Riesgo asociado (máximo 2 líneas)
   const riskHtml = card.associatedRisk ? `
     <div class="audit-section risk-box">
       <div class="section-label">
@@ -410,16 +410,23 @@ function createAuditCardElement(card) {
           <line x1="12" y1="9" x2="12" y2="13"/>
           <line x1="12" y1="17" x2="12.01" y2="17"/>
         </svg>
-        <span>Riesgo Asociado</span>
+        <span>5. Riesgo Asociado</span>
       </div>
-      <div>${escapeHtml(card.associatedRisk)}</div>
+      <div class="section-text">${escapeHtml(card.associatedRisk)}</div>
     </div>
   ` : '';
 
-  // Referencia exacta (solo si existe)
+  // Norma / Numeral / Apartado
   const referenceHtml = card.referenceText ? `
     <div class="reference-box">
-      <strong>Referencia normativa:</strong> ${escapeHtml(card.referenceText)}
+      <div class="section-label" style="color: #475569; margin-bottom: 0.2rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-0.05"/>
+          <path d="M6 2v20"/>
+        </svg>
+        <span>1. Norma / Numeral / Apartado</span>
+      </div>
+      <div class="section-text" style="font-weight: 600; color: #1e293b;">${escapeHtml(card.referenceText)}</div>
     </div>
   ` : '';
 
