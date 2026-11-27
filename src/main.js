@@ -435,6 +435,14 @@ function createAuditCardElement(card) {
     <button type="button" class="card-kw-tag" data-kw="${escapeHtml(kw)}">${escapeHtml(kw)}</button>
   `).join('');
 
+  // Comprobar presencia de los 5 campos obligatorios (mínimo 3 según rúbrica)
+  const hasRef = Boolean(card.referenceText);
+  const hasObj = Boolean(card.controlObjective);
+  const hasEvi = Boolean(card.expectedEvidence && card.expectedEvidence.length > 0);
+  const hasTest = Boolean(card.auditTest);
+  const hasRisk = Boolean(card.associatedRisk);
+  const fieldsCount = Number(hasRef) + Number(hasObj) + Number(hasEvi) + Number(hasTest) + Number(hasRisk);
+
   cardDiv.innerHTML = `
     <header class="card-header">
       <div class="card-badges">
@@ -447,6 +455,31 @@ function createAuditCardElement(card) {
           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
         </svg>
         <span>${escapeHtml(card.category)}</span>
+      </div>
+
+      <!-- Barra de Cumplimiento de los 5 Campos Obligatorios (Rúbrica: mín. 3, máx. 5) -->
+      <div class="card-compliance-bar">
+        <div class="compliance-summary">
+          <span class="compliance-badge">✓ Estructura: ${fieldsCount}/5 campos</span>
+          <span class="compliance-requirement">Rúbrica docente: Mínimo 3 de 5</span>
+        </div>
+        <div class="compliance-checklist">
+          <span class="compliance-item ${hasRef ? 'checked' : 'unchecked'}" title="1. Norma / Numeral / Apartado">
+            <span class="check-icon">${hasRef ? '✓' : '×'}</span> 1. Norma
+          </span>
+          <span class="compliance-item ${hasObj ? 'checked' : 'unchecked'}" title="2. Objetivo de Control">
+            <span class="check-icon">${hasObj ? '✓' : '×'}</span> 2. Control
+          </span>
+          <span class="compliance-item ${hasEvi ? 'checked' : 'unchecked'}" title="3. Evidencia Esperada">
+            <span class="check-icon">${hasEvi ? '✓' : '×'}</span> 3. Evidencia
+          </span>
+          <span class="compliance-item ${hasTest ? 'checked' : 'unchecked'}" title="4. Prueba / Técnica">
+            <span class="check-icon">${hasTest ? '✓' : '×'}</span> 4. Prueba
+          </span>
+          <span class="compliance-item ${hasRisk ? 'checked' : 'unchecked'}" title="5. Riesgo Asociado">
+            <span class="check-icon">${hasRisk ? '✓' : '×'}</span> 5. Riesgo
+          </span>
+        </div>
       </div>
     </header>
 
