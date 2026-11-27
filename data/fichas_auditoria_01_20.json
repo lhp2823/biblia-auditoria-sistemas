@@ -1,0 +1,598 @@
+[
+  {
+    "code": "AF-ITIL-INC-001",
+    "title": "Restauración del servicio",
+    "framework": "ITIL 4",
+    "category": "Gestión de incidentes",
+    "reference_text": "Práctica de gestión de servicios: Gestión de incidentes (Parte 4, Subsección 4.2, pág. 13)",
+    "control_objective": "Minimizar el impacto negativo de los incidentes en el negocio restaurando la operación normal del servicio en el menor tiempo posible.",
+    "expected_evidence": [
+      "Procedimiento documentado de registro, clasificación y priorización de incidentes.",
+      "Registros de tickets en la herramienta de soporte con asignación de impacto y urgencia.",
+      "Evidencia de asignación y escalamiento técnico o jerárquico según reglas definidas.",
+      "Reportes de tiempos de respuesta y resolución frente a expectativas acordadas."
+    ],
+    "audit_test": "Muestrear registros de incidentes cerrados y verificar que la clasificación y priorización se aplicaron conforme a los criterios de impacto y urgencia establecidos, comprobando los tiempos reales de resolución.",
+    "associated_risk": "Demoras prolongadas en la restauración operativa de los servicios, derivando en interrupción de operaciones críticas y pérdida de valor para el cliente.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Restauración del servicio",
+      "Incidente",
+      "Priorización (impacto/urgencia)",
+      "Escalamiento",
+      "Clasificación"
+    ],
+    "synonyms": [
+      "Restablecimiento de servicio",
+      "Recuperación operativa",
+      "Gestión de fallas",
+      "Atención de incidentes"
+    ]
+  },
+  {
+    "code": "AF-ITIL-INC-002",
+    "title": "Incidentes mayores",
+    "framework": "ITIL 4",
+    "category": "Gestión de incidentes",
+    "reference_text": "Práctica de gestión de servicios: Gestión de incidentes - Incidentes mayores (Parte 4, Subsección 4.2, pág. 13)",
+    "control_objective": "Garantizar una respuesta técnica y comunicacional coordinada, inmediata y prioritaria frente a eventos de interrupción con impacto severo en la organización.",
+    "expected_evidence": [
+      "Procedimiento o plan específico formalizado para el manejo de incidentes mayores.",
+      "Registro de convocatoria, conformación y roles del equipo dedicado para la contingencia.",
+      "Bitácora de seguimiento, comunicaciones periódicas a interesados y escalamiento en crisis.",
+      "Informe de revisión post-incidente (post-mortem) y lecciones aprendidas."
+    ],
+    "audit_test": "Seleccionar los incidentes clasificados como mayores durante el periodo auditado e inspeccionar la ejecución del plan específico, validando la activación formal del equipo dedicado y la documentación de las acciones ejecutadas.",
+    "associated_risk": "Descoordinación operativa y falta de liderazgo durante contingencias críticas, prolongando la indisponibilidad de servicios esenciales y dañando la reputación de la organización.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Incidentes mayores",
+      "Impacto crítico",
+      "Plan específico",
+      "Equipo dedicado",
+      "Gestión de crisis"
+    ],
+    "synonyms": [
+      "Major incidents",
+      "Incidentes críticos",
+      "Gestión de crisis de TI",
+      "Fallas de alto impacto"
+    ]
+  },
+  {
+    "code": "AF-ITIL-PRB-001",
+    "title": "Análisis de causa raíz",
+    "framework": "ITIL 4",
+    "category": "Gestión de problemas",
+    "reference_text": "Práctica de gestión de servicios: Gestión de problemas - Fases de identificación y control (Parte 4, Subsección 4.2, pág. 13)",
+    "control_objective": "Reducir la probabilidad y el impacto de futuros incidentes identificando y gestionando las causas reales o potenciales que los originan.",
+    "expected_evidence": [
+      "Procedimiento documentado para las fases de identificación y control de problemas.",
+      "Registros de problemas con evidencia del análisis técnico de causa raíz ejecutado.",
+      "Trazabilidad entre incidentes recurrentes analizados y los expedientes de problemas abiertos.",
+      "Pendiente de verificar: metodologías y plantillas estandarizadas de causa raíz en la fuente."
+    ],
+    "audit_test": "Analizar la tendencia de tickets de incidentes repetitivos y cotejar si el proveedor abrió expedientes de problemas para identificar la causa raíz, revisando la calidad y sustento del análisis técnico documentado.",
+    "associated_risk": "Recurrencia sistemática de fallas operativas no resueltas de fondo, incrementando costos de soporte y degradando la utilidad y garantía de los servicios.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Análisis de causa raíz",
+      "Problema",
+      "Identificación de problemas",
+      "Control de problemas",
+      "Tendencia de fallas"
+    ],
+    "synonyms": [
+      "Root Cause Analysis (RCA)",
+      "Investigación de problemas",
+      "Control de problemas",
+      "Identificación de causas"
+    ]
+  },
+  {
+    "code": "AF-ITIL-PRB-002",
+    "title": "Error conocido",
+    "framework": "ITIL 4",
+    "category": "Gestión de problemas",
+    "reference_text": "Práctica de gestión de servicios: Gestión de problemas - Control de errores (Parte 4, Subsección 4.2; Parte 8, págs. 13, 29)",
+    "control_objective": "Documentar y poner a disposición soluciones alternativas eficaces para problemas cuya causa ha sido identificada pero cuya solución definitiva aún no ha sido implementada.",
+    "expected_evidence": [
+      "Repositorio o base de datos de errores conocidos (Known Errors) actualizado.",
+      "Fichas de soluciones alternativas (workarounds) documentadas y accesibles al personal técnico.",
+      "Evidencia de aplicación de soluciones temporales en la atención de incidentes derivados.",
+      "Pendiente de verificar: criterios de revisión periódica y cierre de errores conocidos en la fuente."
+    ],
+    "audit_test": "Inspeccionar el repositorio de errores conocidos y muestrear expedientes para verificar que las soluciones temporales estén vigentes, aprobadas y hayan sido consultadas y aplicadas por el service desk.",
+    "associated_risk": "Pérdida de tiempo y duplicación de esfuerzos técnicos al reinvestigar problemas ya conocidos, dilatando la atención y restauración de fallas.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Error conocido",
+      "Solución alternativa (workaround)",
+      "Control de errores",
+      "Base de conocimiento",
+      "Mitigación"
+    ],
+    "synonyms": [
+      "Known Error Record",
+      "Solución temporal",
+      "Workaround",
+      "Registro de error conocido"
+    ]
+  },
+  {
+    "code": "AF-ITIL-CHG-001",
+    "title": "Tipificación de cambios",
+    "framework": "ITIL 4",
+    "category": "Habilitación del cambio",
+    "reference_text": "Práctica de gestión de servicios: Habilitación del cambio (Parte 4, Subsección 4.2; Parte 9, págs. 14, 32)",
+    "control_objective": "Maximizar los cambios exitosos mediante una evaluación rigurosa de riesgos y la aplicación del tratamiento adecuado según el tipo de cambio.",
+    "expected_evidence": [
+      "Criterios documentados para la clasificación de cambios: estándar, normal y de emergencia.",
+      "Catálogo de cambios estándar preautorizados de bajo riesgo y procedimientos asociados.",
+      "Solicitudes de cambios normales con su respectiva matriz de evaluación de riesgos.",
+      "Registros de justificación y gestión acelerada de cambios de emergencia aplicados."
+    ],
+    "audit_test": "Muestrear cambios ejecutados bajo las modalidades estándar y de emergencia para constatar que cumplieron estrictamente con los criterios definidos y que no se utilizaron para evadir la evaluación de riesgos de cambios normales.",
+    "associated_risk": "Despliegue de modificaciones riesgosas sin análisis previo o abuso de la vía de emergencia, provocando interrupciones imprevistas en los entornos de producción.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Tipificación de cambios",
+      "Cambio estándar",
+      "Cambio normal",
+      "Cambio de emergencia",
+      "Evaluación de riesgos"
+    ],
+    "synonyms": [
+      "Clasificación de cambios",
+      "Cambios estándar, normales y emergencia",
+      "Change enablement types",
+      "Categorización de RFC"
+    ]
+  },
+  {
+    "code": "AF-ITIL-CHG-002",
+    "title": "Autoridad de cambio",
+    "framework": "ITIL 4",
+    "category": "Habilitación del cambio",
+    "reference_text": "Práctica de gestión de servicios: Habilitación del cambio (Parte 4, Subsección 4.2, pág. 14)",
+    "control_objective": "Asignar la autoridad de cambio pertinente y mantener un calendario coordinado para prevenir conflictos operativos y asegurar autorizaciones legítimas.",
+    "expected_evidence": [
+      "Definición formal de autoridades de cambio (personas, comités o mecanismos delegados).",
+      "Calendario de cambios programados publicado y comunicado a las áreas operativas.",
+      "Registros de aprobación explícita emitida por la autoridad facultada previo al paso a producción.",
+      "Pendiente de verificar: procedimientos de gestión de conflictos y colisión en calendario en la fuente."
+    ],
+    "audit_test": "Cotejar una muestra de cambios desplegados contra el calendario de cambios y las autorizaciones registradas, verificando que la aprobación haya sido otorgada por la autoridad de cambio designada antes de su implementación.",
+    "associated_risk": "Conflictos entre despliegues simultáneos y falta de responsabilidad sobre modificaciones que degraden los servicios por autorizaciones indebidas.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Autoridad de cambio",
+      "Calendario de cambios",
+      "Aprobación de cambios",
+      "Delegación de autoridad",
+      "Gobernanza"
+    ],
+    "synonyms": [
+      "Change Authority",
+      "Comité de cambios (CAB)",
+      "Aprobación de cambios",
+      "Calendario de cambios (Change schedule)"
+    ]
+  },
+  {
+    "code": "AF-ISO-INC-001",
+    "title": "Requisito de gestión de incidentes",
+    "framework": "ISO/IEC 20000-1",
+    "category": "Gestión de incidentes",
+    "reference_text": "Cláusula 8: Operación del SGS, Subcláusula 8.6.1: Gestión de incidentes (Parte 5, Subsección 5.2, 5.3; Parte 7, págs. 20, 21, 28)",
+    "control_objective": "Establecer, implementar y mantener de manera obligatoria procesos para registrar, clasificar, priorizar y resolver incidentes bajo los requisitos del SGS.",
+    "expected_evidence": [
+      "Procedimiento documentado y aprobado del proceso de gestión de incidentes (8.6.1).",
+      "Registros de evidencia de conformidad que demuestren el tratamiento de los incidentes (7.5, 8.6.1).",
+      "Criterios y registros de priorización alineados con el impacto en los servicios acordados.",
+      "Pendiente de verificar: texto oficial normativo completo de la subcláusula 8.6.1."
+    ],
+    "audit_test": "Examinar los registros conservados como evidencia de conformidad y realizar una prueba de recorrido sobre una muestra de incidentes para verificar el cumplimiento secuencial de las etapas exigidas por el SGS.",
+    "associated_risk": "No conformidad en auditorías de certificación por ausencia o incompletitud de información documentada exigida por la norma, poniendo en riesgo el certificado.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Subcláusula 8.6.1",
+      "Registro auditable",
+      "Cumplimiento del SGS",
+      "Criterios de cierre"
+    ],
+    "synonyms": [
+      "Cláusula 8.6.1",
+      "Requisito SGS incidentes",
+      "Conformidad de incidentes",
+      "Atención auditable de incidentes"
+    ]
+  },
+  {
+    "code": "AF-ISO-INC-002",
+    "title": "Incidentes y evaluación del desempeño",
+    "framework": "ISO/IEC 20000-1",
+    "category": "Gestión de incidentes",
+    "reference_text": "Subcláusula 8.6.1 articulada con Subcláusulas 9.1, 9.4 y 10.1 (Parte 5, Subsección 5.2, pág. 20)",
+    "control_objective": "Evaluar el impacto de los incidentes en el desempeño del servicio y alimentar los mecanismos de acción correctiva y mejora continua del SGS.",
+    "expected_evidence": [
+      "Informes periódicos de desempeño de servicios que incluyan métricas de incidentes (9.4).",
+      "Registros de no conformidades abiertas a partir de fallas o incumplimientos reiterados (10.1).",
+      "Evidencia de análisis de efectividad de las acciones correctivas implementadas tras incidentes graves.",
+      "Pendiente de verificar: requisitos específicos de comunicación externa en 8.6.1 y 9.4."
+    ],
+    "audit_test": "Cotejar los informes del servicio (9.4) contra los incidentes registrados y verificar si los desvíos significativos originaron no conformidades y acciones correctivas según la cláusula 10.1.",
+    "associated_risk": "Operación desconectada del ciclo de mejora continua (PDCA), generando hallazgos de auditoría por falta de evaluación del desempeño del SGS.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Subcláusula 8.6.1",
+      "Informes del servicio (9.4)",
+      "No conformidad y acción correctiva (10.1)",
+      "Auditoría interna (9.2)"
+    ],
+    "synonyms": [
+      "Métricas de incidentes SGS",
+      "Informes del servicio 9.4",
+      "Acción correctiva incidentes 10.1",
+      "Auditoría de desempeño 9.1"
+    ]
+  },
+  {
+    "code": "AF-ISO-PRB-001",
+    "title": "Requisito de gestión de problemas",
+    "framework": "ISO/IEC 20000-1",
+    "category": "Gestión de problemas",
+    "reference_text": "Cláusula 8: Operación del SGS, Subcláusula 8.6.3: Gestión de problemas (Parte 5, Subsección 5.3; Parte 7, págs. 21, 28)",
+    "control_objective": "Cumplir con la obligación prescriptiva de identificar causas de incidentes, aplicar soluciones temporales y reducir la probabilidad o recurrencia de fallas.",
+    "expected_evidence": [
+      "Procedimiento o información documentada del proceso de gestión de problemas (8.6.3).",
+      "Registros conservados de análisis de causa raíz y soluciones de problemas (8.6.3, 7.5).",
+      "Registro formal de errores conocidos y soluciones temporales puestas a disposición operativa.",
+      "Pendiente de verificar: requisitos normativos de comunicación a partes interesadas según 8.6.3."
+    ],
+    "audit_test": "Muestrear expedientes de problemas cerrados en el SGS y verificar la existencia de evidencia documentada que sustente el análisis de causa, la solución temporal y las acciones preventivas.",
+    "associated_risk": "No conformidad de auditoría externa por carencia de evidencia verificable sobre el tratamiento proactivo y reactivo de causas que originan incidentes.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Subcláusula 8.6.3",
+      "Causa raíz obligatoria",
+      "Soluciones temporales",
+      "Información documentada"
+    ],
+    "synonyms": [
+      "Cláusula 8.6.3",
+      "Requisito SGS problemas",
+      "Auditoría de causa raíz",
+      "Tratamiento obligatorio de problemas"
+    ]
+  },
+  {
+    "code": "AF-ISO-CHG-001",
+    "title": "Requisito de gestión del cambio",
+    "framework": "ISO/IEC 20000-1",
+    "category": "Habilitación del cambio",
+    "reference_text": "Cláusula 8: Operación del SGS, Subcláusula 8.5.1: Gestión del cambio (Parte 5, Subsección 5.3; Parte 7, págs. 21, 28)",
+    "control_objective": "Garantizar que todos los cambios en los servicios y componentes del SGS sean evaluados, autorizados formalmente, implementados y revisados de forma controlada.",
+    "expected_evidence": [
+      "Política y procedimiento documentado del proceso de gestión del cambio (8.5.1).",
+      "Registros de evaluación de riesgos, impacto y dependencias para solicitudes de cambio (8.5.1).",
+      "Evidencia documentada de aprobación previa por la autoridad designada antes del despliegue (8.5.1).",
+      "Registros de revisión post-implementación para verificar el logro de los resultados previstos."
+    ],
+    "audit_test": "Tomar una muestra representativa de cambios implementados en entornos operativos y verificar de extremo a extremo la existencia de registros de solicitud, evaluación de impacto, autorización previa y revisión posterior.",
+    "associated_risk": "No conformidad mayor por cambios ejecutados al margen del SGS y riesgos operacionales graves por fallas no previstas en servicios en producción.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Subcláusula 8.5.1",
+      "Autorización obligatoria",
+      "Evaluación de riesgos del cambio",
+      "Transición del servicio"
+    ],
+    "synonyms": [
+      "Cláusula 8.5.1",
+      "Control de cambios SGS",
+      "Aprobación obligatoria de cambios",
+      "Transición y diseño del servicio"
+    ]
+  },
+  {
+    "code": "AF-ITIL-SEC-001",
+    "title": "Tríada de seguridad (CID)",
+    "framework": "ITIL 4",
+    "category": "Seguridad de la información",
+    "reference_text": "Práctica de gestión general: Gestión de la seguridad de la información (Parte 1, Subsección 1.2; Parte 4, Subsección 4.3, págs. 4, 15)",
+    "control_objective": "Proteger la información operativa y estratégica de la organización preservando su confidencialidad, integridad y disponibilidad conforme a las expectativas del negocio.",
+    "expected_evidence": [
+      "Política general de seguridad de la información formalizada y aprobada por la dirección.",
+      "Criterios de clasificación y etiquetado de la información según su criticidad.",
+      "Registros de evaluación de riesgos de seguridad sobre servicios y datos.",
+      "Pendiente de verificar: estructura documental oficial detallada en la guía de práctica específica de ITIL 4."
+    ],
+    "audit_test": "Inspeccionar la política y directrices de seguridad vigentes, comprobando su difusión al personal y su alineación con los requerimientos de garantía comprometidos con los clientes.",
+    "associated_risk": "Fugas de datos, alteración no autorizada de registros o indisponibilidad del servicio, provocando pérdidas financieras y deterioro de la confianza.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Tríada de seguridad (CID)",
+      "Confidencialidad",
+      "Integridad",
+      "Disponibilidad",
+      "Garantía (warranty)"
+    ],
+    "synonyms": [
+      "Confidencialidad, Integridad y Disponibilidad",
+      "CIA Triad",
+      "Seguridad de la información ITIL",
+      "Garantía de seguridad"
+    ]
+  },
+  {
+    "code": "AF-ITIL-SEC-002",
+    "title": "Control de accesos",
+    "framework": "ITIL 4",
+    "category": "Seguridad de la información",
+    "reference_text": "Práctica de gestión general: Gestión de la seguridad de la información (Parte 4, Subsección 4.3, pág. 15)",
+    "control_objective": "Restringir el acceso lógico y físico a los recursos tecnológicos garantizando que únicamente usuarios autorizados interactúen con la información requerida.",
+    "expected_evidence": [
+      "Matriz de roles, perfiles y privilegios de acceso formalizada por servicio.",
+      "Registros de solicitudes, autorizaciones y altas/bajas de usuarios en plataformas activas.",
+      "Evidencia de revisiones periódicas de cuentas privilegiadas y administrativas.",
+      "Pendiente de verificar: guía técnica de mecanismos de autenticación multifactor según publicaciones avanzadas de ITIL 4."
+    ],
+    "audit_test": "Muestrear cuentas activas con privilegios elevados en infraestructura crítica y verificar su autorización formal, así como la inmediata deshabilitación de accesos a personal desvinculado.",
+    "associated_risk": "Accesos no autorizados a información confidencial y modificaciones indebidas en sistemas productivos por debilidades en la segregación de perfiles.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Control de accesos",
+      "Privilegios de usuario",
+      "Autenticación",
+      "Mínimo privilegio",
+      "Segregación de funciones"
+    ],
+    "synonyms": [
+      "Gestión de accesos e identidades",
+      "Privilegios mínimos",
+      "Segregación de funciones TI",
+      "Permisos de usuario"
+    ]
+  },
+  {
+    "code": "AF-ITIL-SEC-003",
+    "title": "Incidentes de seguridad",
+    "framework": "ITIL 4",
+    "category": "Seguridad de la información",
+    "reference_text": "Práctica de gestión general: Gestión de la seguridad de la información (Parte 4, Subsecciones 4.2 y 4.3, págs. 13, 15)",
+    "control_objective": "Detectar, analizar y contener de forma oportuna eventos y vulnerabilidades de seguridad para minimizar el impacto de brechas operativas.",
+    "expected_evidence": [
+      "Procedimiento de escalamiento y atención de incidentes de seguridad de la información.",
+      "Bitácoras de monitoreo y alertas generadas por herramientas de seguridad.",
+      "Registros de investigación, contención y cierre de incidentes de seguridad reportados.",
+      "Pendiente de verificar: especificación de plazos obligatorios de notificación externa en guías oficiales de PeopleCert."
+    ],
+    "audit_test": "Seleccionar una muestra de alertas de seguridad del periodo auditado y validar la trazabilidad del ticket de incidente, los tiempos de contención y la aplicación de contramedidas.",
+    "associated_risk": "Exfiltración sostenida de datos sensibles e impacto regulatorio adverso debido a respuestas tardías ante ataques o intrusiones.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Incidentes de seguridad",
+      "Brecha de seguridad",
+      "Vulnerabilidades",
+      "Respuesta a incidentes",
+      "Eventos de seguridad"
+    ],
+    "synonyms": [
+      "Brechas de seguridad",
+      "Security incident management",
+      "Respuesta a incidentes de seguridad",
+      "Vulnerabilidades y eventos"
+    ]
+  },
+  {
+    "code": "AF-ITIL-ITAM-001",
+    "title": "Ciclo de vida de activos",
+    "framework": "ITIL 4",
+    "category": "Gestión de activos de TI",
+    "reference_text": "Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)",
+    "control_objective": "Planificar y administrar integralmente el ciclo de vida de los activos de TI para optimizar costos, mitigar riesgos y maximizar el valor organizacional.",
+    "expected_evidence": [
+      "Política y directrices de gestión de activos de TI formalizadas.",
+      "Procedimientos de incorporación, asignación, mantenimiento y desincorporación de activos.",
+      "Informes de análisis financiero y costo total de propiedad (TCO) de activos de TI.",
+      "Pendiente de verificar: modelos de madurez ITAM específicos en la literatura oficial de Axelos/PeopleCert."
+    ],
+    "audit_test": "Examinar la documentación del ciclo de vida de activos y constatar que existan autorizaciones formales en las fases de adquisición y baja de equipamiento tecnológico.",
+    "associated_risk": "Gastos innecesarios en infraestructura redundante y pérdida de valor por falta de trazabilidad en las etapas de vida de los activos.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Ciclo de vida de activos",
+      "ITAM",
+      "Maximización de valor",
+      "Control de costos",
+      "Adquisición y retiro"
+    ],
+    "synonyms": [
+      "ITAM lifecycle",
+      "Ciclo de vida de TI",
+      "TCO de activos",
+      "Gestión patrimonial tecnológica"
+    ]
+  },
+  {
+    "code": "AF-ITIL-ITAM-002",
+    "title": "Inventario de activos de TI",
+    "framework": "ITIL 4",
+    "category": "Gestión de activos de TI",
+    "reference_text": "Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)",
+    "control_objective": "Mantener un inventario exhaustivo, actualizado y confiable de todos los activos tecnológicos de hardware y software que respaldan los servicios.",
+    "expected_evidence": [
+      "Registro centralizado o repositorio de inventario de activos de hardware y software.",
+      "Actas de asignación y responsivas firmadas por los custodios de los activos.",
+      "Informes periódicos de tomas físicas e inventarios rotativos de equipos tecnológicos.",
+      "Pendiente de verificar: herramientas de descubrimiento automático homologadas en publicaciones complementarias de ITIL 4."
+    ],
+    "audit_test": "Ejecutar una prueba física de doble vía: cotejar una muestra de activos físicos del centro de datos u oficinas contra el inventario y, a la inversa, rastrear activos del inventario en su ubicación física.",
+    "associated_risk": "Extravío, sustracción no detectada o abandono de activos tecnológicos, además de distorsión en los estados contables de la organización.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Inventario de activos de TI",
+      "Activos de hardware",
+      "Activos de software",
+      "Localización",
+      "Conciliación física"
+    ],
+    "synonyms": [
+      "Hardware and software inventory",
+      "Censo de activos TI",
+      "Inventario físico y lógico",
+      "Conciliación de activos"
+    ]
+  },
+  {
+    "code": "AF-ITIL-ITAM-003",
+    "title": "Cumplimiento de licencias",
+    "framework": "ITIL 4",
+    "category": "Gestión de activos de TI",
+    "reference_text": "Práctica de gestión de servicios: Gestión de activos de TI (Parte 4, Subsección 4.2, pág. 14)",
+    "control_objective": "Controlar el uso y asignación de licencias de software garantizando el cumplimiento contractual y legal frente a proveedores.",
+    "expected_evidence": [
+      "Balance de posición de licencias (licencias adquiridas frente a software desplegado e instalado).",
+      "Contratos vigentes, certificados de autenticidad y facturas de compra de licenciamiento.",
+      "Reportes de auditoría interna de licenciamiento de software.",
+      "Pendiente de verificar: criterios de métricas de uso de software en la nube (SaaS) en el temario Foundation disponible."
+    ],
+    "audit_test": "Comparar el inventario de software instalado obtenido mediante herramientas de descubrimiento contra los derechos contractuales y contratos de licenciamiento adquiridos.",
+    "associated_risk": "Sanciones financieras severas por uso no autorizado de software o pagos excesivos por licencias inactivas no reclamadas.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Cumplimiento de licencias",
+      "Software Asset Management (SAM)",
+      "Derecho de uso",
+      "Auditoría de software",
+      "Riesgo legal"
+    ],
+    "synonyms": [
+      "Software Asset Management (SAM)",
+      "Auditoría de software",
+      "Gestión de licencias",
+      "Conformidad contractual de licencias"
+    ]
+  },
+  {
+    "code": "AF-ITIL-CFG-001",
+    "title": "Elemento de configuración (CI)",
+    "framework": "ITIL 4",
+    "category": "Gestión de la configuración del servicio",
+    "reference_text": "Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 8, págs. 14, 29)",
+    "control_objective": "Identificar y mantener información precisa y estandarizada sobre los componentes requeridos para la entrega y operación de los servicios.",
+    "expected_evidence": [
+      "Criterios documentados de alcance y definición de Elementos de Configuración (CIs).",
+      "Estructura estándar de atributos requeridos por tipología de CI (versión, estado, responsable, ubicación).",
+      "Procedimiento para el alta, modificación y retiro de registros de CIs.",
+      "Pendiente de verificar: taxonomía detallada de CIs lógicos vs. físicos en la guía de práctica de ITIL 4."
+    ],
+    "audit_test": "Seleccionar una muestra de servicios en producción y revisar que sus componentes críticos estén catalogados como CIs con todos sus atributos mandatorios completos en el repositorio.",
+    "associated_risk": "Errores en la toma de decisiones operativas por falta de visibilidad técnica sobre los componentes que sostienen los servicios.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Elemento de configuración (CI)",
+      "Atributos de CI",
+      "Clasificación de CI",
+      "Propietario del CI",
+      "Estado del CI"
+    ],
+    "synonyms": [
+      "Configuration Item",
+      "Ítem de configuración",
+      "Atributos de CI",
+      "Inventario de componentes de servicio"
+    ]
+  },
+  {
+    "code": "AF-ITIL-CFG-002",
+    "title": "Base de datos de configuración (CMDB)",
+    "framework": "ITIL 4",
+    "category": "Gestión de la configuración del servicio",
+    "reference_text": "Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 8, págs. 14, 29)",
+    "control_objective": "Mantener en la CMDB las relaciones e interdependencias entre CIs para respaldar la evaluación de impacto en incidentes, problemas y cambios.",
+    "expected_evidence": [
+      "Repositorio o base de datos de gestión de la configuración (CMDB) operativo y mantenido.",
+      "Diagramas lógicos de arquitectura o mapas de dependencias de servicios derivados de la CMDB.",
+      "Evidencia del uso de la CMDB en las solicitudes de cambio para análisis de impacto técnico.",
+      "Pendiente de verificar: arquitectura de integración con el Sistema de Gestión de la Configuración (CMS)."
+    ],
+    "audit_test": "Verificar en la CMDB la cadena de dependencias de un servicio crítico (aplicación, base de datos, servidor y red) y corroborar que se utilizó para proyectar impactos en cambios recientes.",
+    "associated_risk": "Despliegue de cambios fallidos o diagnóstico incorrecto de incidentes graves por desconocimiento de las dependencias e interconexiones de los sistemas.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Base de datos de configuración (CMDB)",
+      "Dependencias de servicio",
+      "Topología de infraestructura",
+      "Mapeo de relaciones",
+      "Impacto de cambios"
+    ],
+    "synonyms": [
+      "Configuration Management Database",
+      "Mapa de dependencias",
+      "Topología del servicio",
+      "Relaciones de CI"
+    ]
+  },
+  {
+    "code": "AF-ITIL-CFG-003",
+    "title": "Verificación y conciliación de la CMDB",
+    "framework": "ITIL 4",
+    "category": "Gestión de la configuración del servicio",
+    "reference_text": "Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2, pág. 14)",
+    "control_objective": "Validar periódicamente que los registros de la CMDB reflejen con exactitud la infraestructura real instalada en los entornos activos.",
+    "expected_evidence": [
+      "Programa o procedimiento formal de auditorías periódicas de configuración.",
+      "Reportes de conciliación entre registros de la CMDB y herramientas automáticas de escaneo de red.",
+      "Bitácora de discrepancias identificadas y plan de remediación de CIs desactualizados.",
+      "Pendiente de verificar: umbrales de tolerancia de exactitud recomendados en la documentación técnica de ITIL 4."
+    ],
+    "audit_test": "Ejecutar un barrido de red o cotejar un reporte de activos virtualizados en hipervisores frente a la CMDB, identificando elementos en producción no registrados o dados de baja erróneamente.",
+    "associated_risk": "Degradación de la confianza operativa en la CMDB, provocando ceguera administrativa sobre modificaciones no autorizadas en producción.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Verificación y conciliación de la CMDB",
+      "Auditoría de configuración",
+      "Detección de discrepancias",
+      "Conciliación",
+      "CIs huérfanos"
+    ],
+    "synonyms": [
+      "Auditoría de CMDB",
+      "Configuration verification",
+      "Detección de discrepancias de CI",
+      "Conciliación de configuración"
+    ]
+  },
+  {
+    "code": "AF-ITIL-CFG-004",
+    "title": "Línea base de configuración (baseline)",
+    "framework": "ITIL 4",
+    "category": "Gestión de la configuración del servicio",
+    "reference_text": "Práctica de gestión de servicios: Gestión de la configuración del servicio (Parte 4, Subsección 4.2; Parte 7, págs. 14, 28)",
+    "control_objective": "Establecer y salvaguardar líneas base aprobadas de configuración para permitir reconstrucciones seguras y controlar desviaciones operativas.",
+    "expected_evidence": [
+      "Registros formales de aprobación de líneas base de configuración (baselines) por versión de servicio.",
+      "Repositorios seguros de imágenes maestras o plantillas de configuración versionadas.",
+      "Registros de detección y corrección de desvíos de configuración (configuration drift).",
+      "Pendiente de verificar: criterios de gestión de configuración inmutable (IaC) en publicaciones avanzadas de ITIL 4."
+    ],
+    "audit_test": "Seleccionar servidores o instancias en producción y comparar sus parámetros de configuración y versiones de software instaladas frente a la línea base aprobada.",
+    "associated_risk": "Desestabilización de entornos por desvíos no documentados y dificultad para recuperar servicios en caso de contingencia.",
+    "source_title": "ITIL4_ISO20000_Base_de_Conocimiento_NotebookLM.pdf",
+    "keywords": [
+      "Línea base de configuración (baseline)",
+      "Integridad de configuración",
+      "Control de desvíos (drift)",
+      "Retorno a estado seguro",
+      "Despliegue"
+    ],
+    "synonyms": [
+      "Configuration baseline",
+      "Línea base técnica",
+      "Control de drift",
+      "Estado aprobado de configuración"
+    ]
+  }
+]

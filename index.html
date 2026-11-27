@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblia de Auditoría de Sistemas | ITIL 4 & ISO/IEC 20000-1</title>
+  <meta name="description" content="Biblioteca digital de consulta académica para auditoría de servicios de TI basada en ITIL 4 e ISO/IEC 20000-1.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <!-- Encabezado Principal -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-0.05"/>
+            <path d="M6 2v20"/>
+            <path d="m14 7-3 3 1.5 1.5"/>
+            <path d="m17 14-3 3-1.5-1.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Biblia de Auditoría de Sistemas</h1>
+          <p class="brand-subtitle">Biblioteca digital de consulta para auditoría de servicios de TI</p>
+        </div>
+      </div>
+      <div class="academic-badge">
+        <span>Ingeniería de Sistemas</span>
+        <span class="badge-dot">•</span>
+        <span>Auditoría de TI</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Panel de Búsqueda y Filtros -->
+    <section class="search-section">
+      <div class="search-container">
+        <div class="search-bar-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Buscar por concepto, código (ej. AF-ITIL-INC-001), numeral (ej. 8.6.1), control..." 
+            autocomplete="off"
+            aria-label="Buscar fichas de auditoría"
+          >
+          <button id="clear-search-btn" class="clear-btn" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filtros por Marco -->
+        <div class="filter-group">
+          <span class="filter-label">Marco de referencia:</span>
+          <div class="filter-pills" id="framework-filters" role="group" aria-label="Filtrar por marco">
+            <button class="filter-pill active" data-framework="all">
+              Todos los marcos <span class="pill-count" id="count-all">0</span>
+            </button>
+            <button class="filter-pill" data-framework="ITIL 4">
+              <span class="dot dot-itil"></span> ITIL 4 <span class="pill-count" id="count-itil">0</span>
+            </button>
+            <button class="filter-pill" data-framework="ISO/IEC 20000-1">
+              <span class="dot dot-iso"></span> ISO/IEC 20000-1 <span class="pill-count" id="count-iso">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Índice de Palabras Clave Estratégicas -->
+        <div class="keywords-index-card">
+          <div class="index-header">
+            <div class="index-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>Índice de Palabras Clave Estratégicas</span>
+            </div>
+            <button id="reset-keywords-btn" class="reset-kw-btn" title="Quitar filtro de palabra clave">Restablecer índice</button>
+          </div>
+          <div class="keywords-cloud" id="keywords-cloud">
+            <!-- Se inyectan dinámicamente entre 15 y 50 palabras clave -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Estado y Contador de Resultados -->
+    <section class="results-meta-section">
+      <div class="results-meta-container">
+        <div class="results-count" id="results-count" aria-live="polite">
+          Cargando biblioteca de auditoría...
+        </div>
+        <div class="active-filters-badges" id="active-filters-badges">
+          <!-- Insignias de filtros activos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Listado de Tarjetas de Auditoría -->
+    <section class="cards-section">
+      <div class="cards-grid" id="cards-container">
+        <!-- Render dinámico de fichas -->
+      </div>
+
+      <!-- Estado vacío -->
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            <path d="M8 11h6"/>
+          </svg>
+        </div>
+        <h3>No se encontraron fichas de auditoría</h3>
+        <p>No hay coincidencias para los criterios de búsqueda o filtros seleccionados.</p>
+        <button id="reset-all-btn" class="btn-primary">Ver todas las fichas</button>
+      </div>
+
+      <!-- Estado de carga -->
+      <div class="loading-state" id="loading-state">
+        <div class="spinner"></div>
+        <p>Consultando base de conocimiento en Supabase...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página Académico -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <strong>Biblia de Auditoría de Sistemas</strong>
+        <span>Proyecto Académico de Ingeniería de Sistemas — Asignatura: Auditoría de Sistemas</span>
+      </div>
+      <div class="footer-right">
+        <span>Marcos de referencia: <strong>ITIL 4</strong> • <strong>ISO/IEC 20000-1</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "biblia-auditoria-sistemas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "import:cards": "node scripts/import-audit-cards.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
